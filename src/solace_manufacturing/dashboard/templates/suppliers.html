@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Suppliers - SolaceManufacturing{% endblock %}
+{% block page_title %}Supplier Management{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Controls row -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Filter -->
+        <div class="lg:col-span-2 bg-mfg-card border border-mfg-border rounded-lg p-4">
+            <h3 class="text-sm font-semibold text-gray-300 mb-3">Filter by Status</h3>
+            <div class="flex flex-wrap gap-2">
+                <button hx-get="/api/suppliers/list?status="
+                        hx-target="#supplier-list"
+                        hx-swap="innerHTML"
+                        class="px-3 py-1.5 text-xs rounded border border-mfg-border text-gray-300 hover:bg-gray-800 transition-colors">
+                    All
+                </button>
+                <button hx-get="/api/suppliers/list?status=active"
+                        hx-target="#supplier-list"
+                        hx-swap="innerHTML"
+                        class="px-3 py-1.5 text-xs rounded bg-green-900/30 text-green-400 border border-green-800 hover:bg-green-900/50 transition-colors">
+                    Active
+                </button>
+                <button hx-get="/api/suppliers/list?status=probation"
+                        hx-target="#supplier-list"
+                        hx-swap="innerHTML"
+                        class="px-3 py-1.5 text-xs rounded bg-yellow-900/30 text-yellow-400 border border-yellow-800 hover:bg-yellow-900/50 transition-colors">
+                    Probation
+                </button>
+                <button hx-get="/api/suppliers/list?status=suspended"
+                        hx-target="#supplier-list"
+                        hx-swap="innerHTML"
+                        class="px-3 py-1.5 text-xs rounded bg-orange-900/30 text-orange-400 border border-orange-800 hover:bg-orange-900/50 transition-colors">
+                    Suspended
+                </button>
+                <button hx-get="/api/suppliers/list?status=disqualified"
+                        hx-target="#supplier-list"
+                        hx-swap="innerHTML"
+                        class="px-3 py-1.5 text-xs rounded bg-red-900/30 text-red-400 border border-red-800 hover:bg-red-900/50 transition-colors">
+                    Disqualified
+                </button>
+            </div>
+        </div>
+
+        <!-- Create form -->
+        <div class="bg-mfg-card border border-mfg-border rounded-lg p-4">
+            <h3 class="text-sm font-semibold text-gray-300 mb-3">Add Supplier</h3>
+            <form hx-post="/api/suppliers/create"
+                  hx-target="#supplier-list"
+                  hx-swap="innerHTML"
+                  class="space-y-2">
+                <input type="text" name="name" placeholder="Supplier Name" required
+                       class="w-full bg-gray-800 border border-mfg-border text-gray-300 text-sm rounded px-3 py-1.5 placeholder-gray-600 focus:border-cyan-500 focus:outline-none">
+                <input type="text" name="code" placeholder="Code (e.g. SUP-001)" required
+                       class="w-full bg-gray-800 border border-mfg-border text-gray-300 text-sm rounded px-3 py-1.5 placeholder-gray-600 focus:border-cyan-500 focus:outline-none">
+                <input type="text" name="contact_name" placeholder="Contact Name"
+                       class="w-full bg-gray-800 border border-mfg-border text-gray-300 text-sm rounded px-3 py-1.5 placeholder-gray-600 focus:border-cyan-500 focus:outline-none">
+                <input type="email" name="contact_email" placeholder="Contact Email"
+                       class="w-full bg-gray-800 border border-mfg-border text-gray-300 text-sm rounded px-3 py-1.5 placeholder-gray-600 focus:border-cyan-500 focus:outline-none">
+                <input type="text" name="category" placeholder="Category"
+                       class="w-full bg-gray-800 border border-mfg-border text-gray-300 text-sm rounded px-3 py-1.5 placeholder-gray-600 focus:border-cyan-500 focus:outline-none">
+                <button type="submit"
+                        class="w-full bg-cyan-600 hover:bg-cyan-700 text-white text-sm px-4 py-1.5 rounded transition-colors">
+                    Add Supplier
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Supplier list -->
+    <div class="bg-mfg-card border border-mfg-border rounded-lg overflow-hidden">
+        <div id="supplier-list">
+            {% include "partials/supplier_list.html" %}
+        </div>
+    </div>
+</div>
+{% endblock %}

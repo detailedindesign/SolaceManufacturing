@@ -1,0 +1,843 @@
+{
+  "standard": "ISO 9001:2015",
+  "title": "Quality management systems - Requirements",
+  "published": "2015-09-15",
+  "version": "5th Edition",
+  "clauses": [
+    {
+      "number": "4.1",
+      "title": "Understanding the organization and its context",
+      "description": "The organization shall determine external and internal issues that are relevant to its purpose and its strategic direction and that affect its ability to achieve the intended result(s) of its quality management system.",
+      "requirements": [
+        "Determine external and internal issues relevant to the organization's purpose and strategic direction",
+        "Determine issues that affect the ability to achieve intended results of the QMS",
+        "Monitor and review information about these external and internal issues"
+      ],
+      "audit_questions": [
+        "How does the organization identify internal and external issues relevant to its purpose?",
+        "How are these issues monitored and reviewed?",
+        "Can you show evidence that context analysis influences the QMS?"
+      ],
+      "evidence_examples": [
+        "SWOT analysis documentation",
+        "PESTLE analysis",
+        "Management review minutes addressing context",
+        "Strategic planning documents",
+        "Industry benchmarking reports"
+      ]
+    },
+    {
+      "number": "4.2",
+      "title": "Understanding the needs and expectations of interested parties",
+      "description": "The organization shall determine the interested parties that are relevant to the quality management system, and the requirements of these interested parties that are relevant to the quality management system.",
+      "requirements": [
+        "Determine interested parties relevant to the QMS",
+        "Determine the relevant requirements of these interested parties",
+        "Monitor and review information about interested parties and their requirements"
+      ],
+      "audit_questions": [
+        "Who are the organization's interested parties?",
+        "What are the relevant requirements of each interested party?",
+        "How does the organization monitor changes in interested party requirements?"
+      ],
+      "evidence_examples": [
+        "Interested parties register or matrix",
+        "Customer requirement specifications",
+        "Regulatory requirement tracking logs",
+        "Supplier agreements and expectations",
+        "Employee feedback and union agreements"
+      ]
+    },
+    {
+      "number": "4.3",
+      "title": "Determining the scope of the quality management system",
+      "description": "The organization shall determine the boundaries and applicability of the quality management system to establish its scope, considering the external and internal issues, requirements of relevant interested parties, and the products and services of the organization.",
+      "requirements": [
+        "Determine the boundaries and applicability of the QMS",
+        "Consider external and internal issues (4.1)",
+        "Consider requirements of relevant interested parties (4.2)",
+        "Consider the products and services of the organization",
+        "Apply all applicable requirements of ISO 9001 or justify exclusions",
+        "Maintain the scope as documented information"
+      ],
+      "audit_questions": [
+        "What is the scope of the QMS and where is it documented?",
+        "Does the scope cover all products, services, and processes?",
+        "Are there any exclusions and how are they justified?",
+        "How does the scope relate to the context analysis?"
+      ],
+      "evidence_examples": [
+        "QMS scope statement (quality manual or equivalent)",
+        "Justification for any non-applicable requirements",
+        "Site-specific scope details for multi-site organizations",
+        "Registration certificate scope"
+      ]
+    },
+    {
+      "number": "4.4",
+      "title": "Quality management system and its processes",
+      "description": "The organization shall establish, implement, maintain and continually improve a quality management system, including the processes needed and their interactions, in accordance with the requirements of this International Standard.",
+      "requirements": [
+        "Determine processes needed for the QMS and their application throughout the organization",
+        "Determine inputs required and outputs expected from each process",
+        "Determine the sequence and interaction of processes",
+        "Determine criteria and methods needed to ensure effective operation and control",
+        "Determine resources needed and ensure their availability",
+        "Assign responsibilities and authorities for processes",
+        "Address risks and opportunities per clause 6.1",
+        "Evaluate processes and implement changes to achieve intended results",
+        "Improve processes and the QMS",
+        "Maintain documented information to support process operation",
+        "Retain documented information to have confidence processes are carried out as planned"
+      ],
+      "audit_questions": [
+        "What are the key QMS processes and how do they interact?",
+        "Are inputs, outputs, and process owners defined for each process?",
+        "How are process performance criteria determined and monitored?",
+        "How are risks and opportunities addressed for each process?",
+        "What documented information is maintained and retained for each process?"
+      ],
+      "evidence_examples": [
+        "Process maps or turtle diagrams",
+        "Process interaction matrix",
+        "Process performance indicators (KPIs)",
+        "Process risk assessments",
+        "Documented procedures and work instructions",
+        "Process audit records"
+      ]
+    },
+    {
+      "number": "5.1",
+      "title": "Leadership and commitment",
+      "description": "Top management shall demonstrate leadership and commitment with respect to the quality management system and with respect to customer focus.",
+      "requirements": [
+        "Take accountability for the effectiveness of the QMS",
+        "Ensure quality policy and quality objectives are established and compatible with context and strategic direction",
+        "Ensure integration of QMS requirements into business processes",
+        "Promote the use of the process approach and risk-based thinking",
+        "Ensure resources needed for the QMS are available",
+        "Communicate the importance of effective quality management and conformity to QMS requirements",
+        "Ensure the QMS achieves its intended results",
+        "Engage, direct and support persons to contribute to QMS effectiveness",
+        "Promote improvement",
+        "Support other relevant management roles to demonstrate leadership",
+        "Ensure customer requirements and applicable statutory and regulatory requirements are determined, understood and consistently met",
+        "Ensure risks and opportunities that can affect conformity of products and services and ability to enhance customer satisfaction are determined and addressed",
+        "Maintain focus on enhancing customer satisfaction"
+      ],
+      "audit_questions": [
+        "How does top management demonstrate leadership and commitment to the QMS?",
+        "How does top management ensure customer focus?",
+        "Can top management articulate the quality policy and objectives?",
+        "How does top management promote the process approach and risk-based thinking?",
+        "How does top management ensure adequate resources are available?"
+      ],
+      "evidence_examples": [
+        "Management review meeting minutes and attendance",
+        "Resource allocation records",
+        "Internal communications on quality",
+        "Customer satisfaction data review by top management",
+        "Strategic alignment of quality objectives with business strategy"
+      ]
+    },
+    {
+      "number": "5.2",
+      "title": "Policy",
+      "description": "Top management shall establish, implement and maintain a quality policy that is appropriate to the purpose and context of the organization and supports its strategic direction.",
+      "requirements": [
+        "Establish a quality policy appropriate to the purpose and context of the organization",
+        "Quality policy provides a framework for setting quality objectives",
+        "Quality policy includes a commitment to satisfy applicable requirements",
+        "Quality policy includes a commitment to continual improvement of the QMS",
+        "Quality policy is available and maintained as documented information",
+        "Quality policy is communicated, understood and applied within the organization",
+        "Quality policy is available to relevant interested parties as appropriate"
+      ],
+      "audit_questions": [
+        "Is the quality policy documented and approved by top management?",
+        "Is the quality policy appropriate to the organization's context?",
+        "Does the policy provide a framework for quality objectives?",
+        "How is the quality policy communicated and understood by personnel?",
+        "Is the quality policy available to interested parties?"
+      ],
+      "evidence_examples": [
+        "Signed quality policy document",
+        "Quality policy posted in work areas",
+        "Employee awareness during interviews",
+        "Quality policy on company website or customer-facing materials",
+        "Training records on quality policy"
+      ]
+    },
+    {
+      "number": "5.3",
+      "title": "Organizational roles, responsibilities and authorities",
+      "description": "Top management shall ensure that the responsibilities and authorities for relevant roles are assigned, communicated and understood within the organization.",
+      "requirements": [
+        "Assign responsibility and authority to ensure QMS conforms to ISO 9001 requirements",
+        "Assign responsibility and authority to ensure processes deliver their intended outputs",
+        "Assign responsibility and authority to report on QMS performance and improvement opportunities to top management",
+        "Assign responsibility and authority to ensure promotion of customer focus throughout the organization",
+        "Assign responsibility and authority to ensure integrity of the QMS when changes are planned and implemented"
+      ],
+      "audit_questions": [
+        "How are roles, responsibilities, and authorities defined and communicated?",
+        "Who is responsible for ensuring QMS conformity?",
+        "Who reports on QMS performance to top management?",
+        "How is customer focus promoted throughout the organization?"
+      ],
+      "evidence_examples": [
+        "Organizational charts",
+        "Job descriptions with quality responsibilities",
+        "Appointment letters for quality roles",
+        "Responsibility assignment matrices (RACI)",
+        "Management review reports"
+      ]
+    },
+    {
+      "number": "6.1",
+      "title": "Actions to address risks and opportunities",
+      "description": "When planning for the quality management system, the organization shall consider the issues referred to in 4.1 and the requirements referred to in 4.2 and determine the risks and opportunities that need to be addressed.",
+      "requirements": [
+        "Consider issues from 4.1 and requirements from 4.2",
+        "Determine risks and opportunities to give assurance the QMS can achieve intended results",
+        "Determine risks and opportunities to enhance desirable effects",
+        "Determine risks and opportunities to prevent or reduce undesired effects",
+        "Determine risks and opportunities to achieve improvement",
+        "Plan actions to address risks and opportunities",
+        "Plan how to integrate and implement actions into QMS processes",
+        "Plan how to evaluate the effectiveness of these actions",
+        "Actions shall be proportionate to the potential impact on conformity of products and services"
+      ],
+      "audit_questions": [
+        "How does the organization identify risks and opportunities?",
+        "What methodology is used for risk assessment?",
+        "How are actions to address risks and opportunities planned and implemented?",
+        "How is the effectiveness of risk mitigation actions evaluated?",
+        "Are risks reviewed and updated periodically?"
+      ],
+      "evidence_examples": [
+        "Risk and opportunity register",
+        "Risk assessment methodology documentation",
+        "Risk mitigation action plans",
+        "Effectiveness reviews of risk actions",
+        "Management review inputs on risks and opportunities",
+        "FMEA documents (if applicable)"
+      ]
+    },
+    {
+      "number": "6.2",
+      "title": "Quality objectives and planning to achieve them",
+      "description": "The organization shall establish quality objectives at relevant functions, levels and processes needed for the quality management system.",
+      "requirements": [
+        "Quality objectives shall be consistent with the quality policy",
+        "Quality objectives shall be measurable",
+        "Quality objectives shall take into account applicable requirements",
+        "Quality objectives shall be relevant to conformity of products and services and enhancement of customer satisfaction",
+        "Quality objectives shall be monitored",
+        "Quality objectives shall be communicated",
+        "Quality objectives shall be updated as appropriate",
+        "Quality objectives shall be maintained as documented information",
+        "When planning, determine what will be done, what resources are required, who is responsible, when it will be completed, and how results will be evaluated"
+      ],
+      "audit_questions": [
+        "What are the quality objectives and are they measurable?",
+        "Are quality objectives consistent with the quality policy?",
+        "Are objectives established at relevant functions, levels, and processes?",
+        "How are objectives monitored and how is progress tracked?",
+        "Is there a plan for achieving each objective (what, who, when, how)?"
+      ],
+      "evidence_examples": [
+        "Documented quality objectives",
+        "Quality objective scorecards or dashboards",
+        "Action plans for achieving objectives",
+        "Objective review records",
+        "Management review minutes covering objective performance"
+      ]
+    },
+    {
+      "number": "6.3",
+      "title": "Planning of changes",
+      "description": "When the organization determines the need for changes to the quality management system, the changes shall be carried out in a planned manner.",
+      "requirements": [
+        "Consider the purpose of the changes and their potential consequences",
+        "Consider the integrity of the QMS",
+        "Consider the availability of resources",
+        "Consider the allocation or reallocation of responsibilities and authorities"
+      ],
+      "audit_questions": [
+        "How does the organization plan changes to the QMS?",
+        "How are the potential consequences of changes evaluated?",
+        "How is QMS integrity maintained during changes?",
+        "How are resource needs assessed for planned changes?"
+      ],
+      "evidence_examples": [
+        "Change management procedures",
+        "Change request and approval records",
+        "Impact assessments for QMS changes",
+        "Management of change (MOC) documentation"
+      ]
+    },
+    {
+      "number": "7.1",
+      "title": "Resources",
+      "description": "The organization shall determine and provide the resources needed for the establishment, implementation, maintenance and continual improvement of the quality management system.",
+      "requirements": [
+        "Consider capabilities and constraints on existing internal resources",
+        "Consider what needs to be obtained from external providers",
+        "Determine and provide the persons necessary for effective implementation of the QMS and operation of its processes",
+        "Determine, provide and maintain the infrastructure necessary for the operation of processes (buildings, equipment, transportation, IT systems)",
+        "Determine, provide and maintain the environment necessary for the operation of processes (social, psychological, physical factors)",
+        "Determine and provide resources needed to ensure valid and reliable monitoring and measuring results",
+        "Ensure measurement traceability where required or considered essential",
+        "Calibrate or verify measuring equipment at specified intervals against traceable standards",
+        "Identify measuring equipment to determine their status",
+        "Safeguard measuring equipment from adjustments, damage, or deterioration",
+        "Determine validity of previous measurement results when equipment is found unfit",
+        "Determine the knowledge necessary for the operation of processes and to achieve conformity of products and services",
+        "Maintain organizational knowledge and make it available to the extent necessary",
+        "Address changing needs and trends by considering current knowledge and determining how to acquire additional knowledge"
+      ],
+      "audit_questions": [
+        "How does the organization determine resource needs?",
+        "Is the infrastructure adequate and maintained?",
+        "Is the work environment suitable for product and service conformity?",
+        "How is monitoring and measuring equipment calibrated and maintained?",
+        "How does the organization manage organizational knowledge?",
+        "Are calibration records traceable to national or international standards?"
+      ],
+      "evidence_examples": [
+        "Resource planning and budgets",
+        "Infrastructure maintenance schedules and records",
+        "Environmental monitoring records (temperature, humidity, cleanliness)",
+        "Calibration certificates and schedules",
+        "Measurement system analysis (MSA) records",
+        "Knowledge management databases or systems",
+        "Training and competency matrices",
+        "Out-of-calibration investigation records"
+      ]
+    },
+    {
+      "number": "7.2",
+      "title": "Competence",
+      "description": "The organization shall determine the necessary competence of person(s) doing work under its control that affects the performance and effectiveness of the quality management system.",
+      "requirements": [
+        "Determine necessary competence of persons doing work that affects QMS performance and effectiveness",
+        "Ensure persons are competent on the basis of appropriate education, training, or experience",
+        "Where applicable, take actions to acquire the necessary competence and evaluate the effectiveness of actions taken",
+        "Retain appropriate documented information as evidence of competence"
+      ],
+      "audit_questions": [
+        "How is required competence determined for each role?",
+        "How is competence evaluated and verified?",
+        "What actions are taken when competence gaps are identified?",
+        "How is the effectiveness of training and development actions evaluated?",
+        "Are competence records maintained?"
+      ],
+      "evidence_examples": [
+        "Competency matrices",
+        "Training plans and records",
+        "Education and qualification records",
+        "Performance evaluations",
+        "Training effectiveness assessments",
+        "Certification and licensing records"
+      ]
+    },
+    {
+      "number": "7.3",
+      "title": "Awareness",
+      "description": "The organization shall ensure that persons doing work under the organization's control are aware of the quality policy, relevant quality objectives, their contribution to the effectiveness of the QMS, and implications of not conforming with QMS requirements.",
+      "requirements": [
+        "Persons shall be aware of the quality policy",
+        "Persons shall be aware of relevant quality objectives",
+        "Persons shall be aware of their contribution to the effectiveness of the QMS, including the benefits of improved performance",
+        "Persons shall be aware of the implications of not conforming with QMS requirements"
+      ],
+      "audit_questions": [
+        "Are employees aware of the quality policy?",
+        "Do employees understand how their work contributes to quality objectives?",
+        "Do employees understand the consequences of not conforming to QMS requirements?",
+        "How is quality awareness communicated and reinforced?"
+      ],
+      "evidence_examples": [
+        "Employee awareness survey results",
+        "Induction and orientation training records",
+        "Quality awareness campaigns and communications",
+        "Interview responses from shop floor personnel",
+        "Toolbox talk records"
+      ]
+    },
+    {
+      "number": "7.4",
+      "title": "Communication",
+      "description": "The organization shall determine the internal and external communications relevant to the quality management system.",
+      "requirements": [
+        "Determine what to communicate regarding the QMS",
+        "Determine when to communicate",
+        "Determine with whom to communicate",
+        "Determine how to communicate",
+        "Determine who communicates"
+      ],
+      "audit_questions": [
+        "What internal and external communications are relevant to the QMS?",
+        "Is there a communication plan or matrix?",
+        "How are quality-related issues communicated internally?",
+        "How are quality-related issues communicated to customers and external parties?"
+      ],
+      "evidence_examples": [
+        "Communication plan or matrix",
+        "Meeting minutes (production, quality, management review)",
+        "Internal newsletters or bulletins",
+        "Customer communication records",
+        "Regulatory communication records"
+      ]
+    },
+    {
+      "number": "7.5",
+      "title": "Documented information",
+      "description": "The organization's quality management system shall include documented information required by this International Standard and documented information determined by the organization as being necessary for the effectiveness of the quality management system.",
+      "requirements": [
+        "Include documented information required by ISO 9001",
+        "Include documented information necessary for QMS effectiveness",
+        "Ensure appropriate identification and description (title, date, author, reference number)",
+        "Ensure appropriate format (language, software version, graphics) and media (paper, electronic)",
+        "Ensure appropriate review and approval for suitability and adequacy",
+        "Control documented information to ensure availability and suitability for use where needed",
+        "Control documented information to ensure adequate protection (loss of confidentiality, improper use, loss of integrity)",
+        "Address distribution, access, retrieval and use",
+        "Address storage and preservation including preservation of legibility",
+        "Address control of changes (version control)",
+        "Address retention and disposition",
+        "Control documented information of external origin"
+      ],
+      "audit_questions": [
+        "What documented information does the QMS include?",
+        "How is documented information created, reviewed, and approved?",
+        "How is document distribution and access controlled?",
+        "How is version control managed?",
+        "How are obsolete documents prevented from unintended use?",
+        "How is documented information of external origin identified and controlled?",
+        "How long are records retained?"
+      ],
+      "evidence_examples": [
+        "Document control procedure",
+        "Master document list or register",
+        "Document revision history",
+        "Record retention schedule",
+        "Electronic document management system (EDMS) evidence",
+        "Controlled copy distribution records",
+        "Backup and recovery procedures for electronic records"
+      ]
+    },
+    {
+      "number": "8.1",
+      "title": "Operational planning and control",
+      "description": "The organization shall plan, implement and control the processes needed to meet the requirements for the provision of products and services, and to implement the actions determined in Clause 6.",
+      "requirements": [
+        "Determine the requirements for products and services",
+        "Establish criteria for the processes and for the acceptance of products and services",
+        "Determine the resources needed to achieve conformity to product and service requirements",
+        "Implement control of the processes in accordance with the criteria",
+        "Determine, maintain and retain documented information to the extent necessary to have confidence that processes have been carried out as planned and to demonstrate conformity of products and services",
+        "Control planned changes and review the consequences of unintended changes",
+        "Ensure outsourced processes are controlled (see 8.4)"
+      ],
+      "audit_questions": [
+        "How are operational processes planned and controlled?",
+        "What acceptance criteria are established for products and services?",
+        "How are planned changes managed in operations?",
+        "How are unintended changes reviewed and addressed?",
+        "How are outsourced processes controlled?"
+      ],
+      "evidence_examples": [
+        "Production planning documents",
+        "Work orders and job travelers",
+        "Acceptance criteria specifications",
+        "Process control plans",
+        "Outsourced process controls and agreements"
+      ]
+    },
+    {
+      "number": "8.2",
+      "title": "Requirements for products and services",
+      "description": "The organization shall implement processes for communicating with customers, determining requirements for products and services, and reviewing those requirements.",
+      "requirements": [
+        "Provide information relating to products and services",
+        "Handle enquiries, contracts or orders, including changes",
+        "Obtain customer feedback relating to products and services, including complaints",
+        "Handle or control customer property",
+        "Establish specific requirements for contingency actions when relevant",
+        "Determine requirements specified by the customer including delivery and post-delivery activities",
+        "Determine requirements not stated by the customer but necessary for specified or intended use",
+        "Determine statutory and regulatory requirements applicable to products and services",
+        "Determine any organizational additional requirements considered necessary",
+        "Review requirements before commitment to supply products and services",
+        "Ensure differences between contract/order requirements and those previously expressed are resolved",
+        "Ensure the organization has the ability to meet the requirements",
+        "Retain documented information on the results of the review",
+        "Retain documented information on any new requirements for products and services",
+        "Ensure relevant documented information is amended when requirements are changed"
+      ],
+      "audit_questions": [
+        "How does the organization communicate with customers?",
+        "How are product and service requirements determined?",
+        "How are requirements reviewed before commitment?",
+        "How are contract or order changes managed?",
+        "How are statutory and regulatory requirements identified?"
+      ],
+      "evidence_examples": [
+        "Customer enquiry and quotation records",
+        "Contract review checklists and records",
+        "Order acknowledgment records",
+        "Customer complaint handling records",
+        "Regulatory requirement identification records",
+        "Amendment records for changed requirements"
+      ]
+    },
+    {
+      "number": "8.3",
+      "title": "Design and development of products and services",
+      "description": "The organization shall establish, implement and maintain a design and development process that is appropriate to ensure the subsequent provision of products and services.",
+      "requirements": [
+        "Consider the nature, duration and complexity of design and development activities",
+        "Consider required process stages including applicable design and development reviews",
+        "Consider required design and development verification and validation activities",
+        "Consider responsibilities and authorities involved in the design and development process",
+        "Consider internal and external resource needs",
+        "Consider the need to control interfaces between persons involved",
+        "Consider the need for involvement of customers and users",
+        "Consider requirements for subsequent provision of products and services",
+        "Consider the level of control expected by customers and other relevant interested parties",
+        "Consider the documented information needed to demonstrate that design and development requirements have been met",
+        "Determine requirements essential for the specific types of products and services being designed and developed (functional, performance, statutory, regulatory)",
+        "Resolve incomplete, ambiguous or conflicting input requirements",
+        "Conduct reviews to evaluate ability of design results to meet requirements",
+        "Conduct verification to ensure design outputs meet input requirements",
+        "Conduct validation to ensure resulting products and services meet application requirements or intended use",
+        "Design outputs shall meet input requirements, be adequate for subsequent processes, include or reference monitoring and measuring requirements and acceptance criteria, specify product characteristics essential for intended purpose and safe and proper provision",
+        "Identify, review and control changes during or after design and development"
+      ],
+      "audit_questions": [
+        "How is the design and development process planned?",
+        "What are the inputs to design and development and how are they determined?",
+        "How are design reviews, verification, and validation conducted?",
+        "What are the design and development outputs and do they meet input requirements?",
+        "How are design changes identified, reviewed, and controlled?"
+      ],
+      "evidence_examples": [
+        "Design and development plans",
+        "Design input specifications",
+        "Design review meeting minutes",
+        "Design verification test reports",
+        "Design validation reports (including customer acceptance)",
+        "Design output documents (drawings, specifications, BOMs)",
+        "Design change records and impact assessments",
+        "Design FMEA"
+      ]
+    },
+    {
+      "number": "8.4",
+      "title": "Control of externally provided processes, products and services",
+      "description": "The organization shall ensure that externally provided processes, products and services conform to requirements.",
+      "requirements": [
+        "Determine controls to apply to externally provided processes, products and services when incorporated into the organization's products and services, provided directly to customers on behalf of the organization, or a process or part of a process is provided as a result of a decision to outsource",
+        "Determine and apply criteria for evaluation, selection, monitoring of performance, and re-evaluation of external providers",
+        "Retain documented information of these activities",
+        "Ensure externally provided processes remain within the control of the QMS",
+        "Define controls to apply to external providers and to the resulting output",
+        "Consider the potential impact of externally provided processes on the organization's ability to consistently meet customer and statutory/regulatory requirements",
+        "Consider the effectiveness of controls applied by the external provider",
+        "Determine the verification or other activities necessary to ensure externally provided processes, products and services meet requirements",
+        "Communicate to external providers applicable requirements for processes, products and services to be provided, methods/processes/equipment to be approved, competence of personnel, QMS interactions, control and monitoring of performance, verification activities, and how to handle nonconforming outputs"
+      ],
+      "audit_questions": [
+        "How are external providers evaluated, selected, and monitored?",
+        "What criteria are used for supplier evaluation?",
+        "How is incoming product verified?",
+        "What requirements are communicated to external providers?",
+        "How are outsourced processes controlled?",
+        "Is there an approved supplier list and how is it maintained?"
+      ],
+      "evidence_examples": [
+        "Approved supplier list (ASL)",
+        "Supplier evaluation and selection records",
+        "Supplier scorecards and performance monitoring",
+        "Incoming inspection and verification records",
+        "Purchase orders with quality requirements",
+        "Supplier audit reports",
+        "Supplier quality agreements",
+        "Supplier corrective action requests",
+        "Certificates of conformance from suppliers"
+      ]
+    },
+    {
+      "number": "8.5",
+      "title": "Production and service provision",
+      "description": "The organization shall implement production and service provision under controlled conditions.",
+      "requirements": [
+        "Make available documented information defining characteristics of products/services or activities to be performed and results to be achieved",
+        "Make available and use suitable monitoring and measuring resources",
+        "Implement monitoring and measurement activities at appropriate stages to verify criteria for control of processes/outputs and acceptance criteria have been met",
+        "Use suitable infrastructure and environment for the operation of processes",
+        "Appoint competent persons including any required qualifications",
+        "Validate and periodically revalidate the ability of special processes to achieve planned results where the resulting output cannot be verified by subsequent monitoring or measurement",
+        "Implement actions to prevent human error",
+        "Implement release, delivery and post-delivery activities",
+        "Use suitable means to identify outputs when necessary to ensure conformity",
+        "Identify the status of outputs with respect to monitoring and measuring requirements throughout production and service provision",
+        "Control the unique identification of outputs when traceability is a requirement and retain documented information",
+        "Exercise care with property belonging to customers or external providers while under the organization's control or being used",
+        "Identify, verify, protect, and safeguard customer or external provider property; report to them when property is lost, damaged, or found unsuitable and retain documented information",
+        "Preserve the outputs during production and service provision to the extent necessary to ensure conformity to requirements (identification, handling, contamination control, packaging, storage, transmission/transportation, protection)",
+        "Meet requirements for post-delivery activities considering statutory and regulatory requirements, potential undesired consequences, nature/use/intended lifetime, customer requirements, and customer feedback",
+        "Review and control changes for production or service provision to the extent necessary to ensure continuing conformity with requirements and retain documented information"
+      ],
+      "audit_questions": [
+        "How are controlled conditions maintained in production?",
+        "How are special processes identified and validated?",
+        "How is product identification and traceability maintained?",
+        "How is customer property controlled and safeguarded?",
+        "How is product preserved during production and delivery?",
+        "What post-delivery activities are performed?",
+        "How are production changes controlled?"
+      ],
+      "evidence_examples": [
+        "Work instructions and standard operating procedures",
+        "Process validation records (IQ, OQ, PQ)",
+        "Product identification and traceability records",
+        "Customer property logs",
+        "Handling, storage, packaging, preservation procedures",
+        "Post-delivery service records and warranty data",
+        "Production change control records",
+        "Lot and batch tracking records",
+        "Special process operator qualifications"
+      ]
+    },
+    {
+      "number": "8.6",
+      "title": "Release of products and services",
+      "description": "The organization shall implement planned arrangements at appropriate stages to verify that the product and service requirements have been met.",
+      "requirements": [
+        "Implement planned arrangements at appropriate stages to verify product and service requirements have been met",
+        "Do not release products and services to the customer until planned arrangements have been satisfactorily completed, unless otherwise approved by a relevant authority and as applicable by the customer",
+        "Retain documented information on the release of products and services, including evidence of conformity with the acceptance criteria and traceability to the person(s) authorizing the release"
+      ],
+      "audit_questions": [
+        "What are the product release criteria and how are they verified?",
+        "Who has authority to release products and services?",
+        "How is evidence of conformity documented at release?",
+        "Under what conditions can products be released before verification is complete?"
+      ],
+      "evidence_examples": [
+        "Final inspection and test records",
+        "Certificates of conformance (CoC)",
+        "Release authorization records",
+        "Acceptance test reports",
+        "Shipping release documentation",
+        "Concession or deviation approvals (if applicable)"
+      ]
+    },
+    {
+      "number": "8.7",
+      "title": "Control of nonconforming outputs",
+      "description": "The organization shall ensure that outputs that do not conform to their requirements are identified and controlled to prevent their unintended use or delivery.",
+      "requirements": [
+        "Take appropriate action based on the nature of the nonconformity and its effect on the conformity of products and services (including products and services detected after delivery or during service provision)",
+        "Deal with nonconforming outputs by correction, segregation, containment, return or suspension of provision, informing the customer, or obtaining authorization for acceptance under concession",
+        "Verify conformity to requirements when nonconforming outputs are corrected",
+        "Retain documented information that describes the nonconformity, actions taken, any concessions obtained, and identifies the authority deciding the action on the nonconformity"
+      ],
+      "audit_questions": [
+        "How are nonconforming products identified and segregated?",
+        "What dispositions are available for nonconforming product (rework, scrap, concession, etc.)?",
+        "Who has the authority to disposition nonconforming product?",
+        "How is reworked product re-verified?",
+        "How are customers notified when nonconforming product has been delivered?"
+      ],
+      "evidence_examples": [
+        "Nonconformance reports (NCRs)",
+        "Material review board (MRB) records",
+        "Concession or deviation requests and approvals",
+        "Scrap and rework records",
+        "Nonconforming product holding area (quarantine) procedures",
+        "Customer notifications for shipped nonconforming product",
+        "Re-inspection records after rework"
+      ]
+    },
+    {
+      "number": "9.1",
+      "title": "Monitoring, measurement, analysis and evaluation",
+      "description": "The organization shall determine what needs to be monitored and measured, the methods for monitoring, measurement, analysis and evaluation needed to ensure valid results, when the monitoring and measuring shall be performed, and when the results from monitoring and measurement shall be analyzed and evaluated.",
+      "requirements": [
+        "Determine what needs to be monitored and measured",
+        "Determine the methods for monitoring, measurement, analysis and evaluation to ensure valid results",
+        "Determine when monitoring and measuring shall be performed",
+        "Determine when the results shall be analyzed and evaluated",
+        "Evaluate the performance and effectiveness of the QMS",
+        "Retain appropriate documented information as evidence of results",
+        "Monitor customers' perceptions of the degree to which their needs and expectations have been fulfilled",
+        "Determine the methods for obtaining, monitoring and reviewing customer information",
+        "Analyze and evaluate appropriate data and information arising from monitoring and measurement",
+        "Use analysis results to evaluate conformity of products and services, degree of customer satisfaction, performance and effectiveness of the QMS, whether planning has been implemented effectively, effectiveness of actions taken to address risks and opportunities, performance of external providers, and need for improvements to the QMS"
+      ],
+      "audit_questions": [
+        "What is monitored and measured and how?",
+        "How is customer satisfaction monitored?",
+        "How is data analyzed and what methods are used?",
+        "What are the key performance indicators for the QMS?",
+        "How are analysis results used to drive decisions?"
+      ],
+      "evidence_examples": [
+        "Customer satisfaction surveys and results analysis",
+        "Key performance indicator dashboards",
+        "Statistical process control (SPC) charts",
+        "Product conformity data and trends",
+        "Delivery performance data",
+        "Customer complaint trend analysis",
+        "Return and warranty data analysis",
+        "Supplier performance analysis"
+      ]
+    },
+    {
+      "number": "9.2",
+      "title": "Internal audit",
+      "description": "The organization shall conduct internal audits at planned intervals to provide information on whether the quality management system conforms to the organization's own requirements for its quality management system and the requirements of this International Standard, and is effectively implemented and maintained.",
+      "requirements": [
+        "Plan, establish, implement and maintain an audit programme including frequency, methods, responsibilities, planning requirements and reporting",
+        "Consider the importance of the processes concerned, changes affecting the organization, and results of previous audits",
+        "Define the audit criteria and scope for each audit",
+        "Select auditors to ensure objectivity and impartiality of the audit process",
+        "Ensure the results of the audits are reported to relevant management",
+        "Take appropriate correction and corrective actions without undue delay",
+        "Retain documented information as evidence of the implementation of the audit programme and audit results"
+      ],
+      "audit_questions": [
+        "Is there an internal audit programme and how is it managed?",
+        "How are audit frequency and scope determined?",
+        "How are auditors selected to ensure independence?",
+        "Are auditors competent to perform audits?",
+        "How are audit results reported and followed up?",
+        "Are corrective actions taken in response to audit findings tracked to closure?"
+      ],
+      "evidence_examples": [
+        "Internal audit programme/schedule",
+        "Audit plans for individual audits",
+        "Internal audit reports",
+        "Audit checklists",
+        "Auditor qualification and training records",
+        "Corrective action records from audit findings",
+        "Follow-up audit verification records"
+      ]
+    },
+    {
+      "number": "9.3",
+      "title": "Management review",
+      "description": "Top management shall review the organization's quality management system, at planned intervals, to ensure its continuing suitability, adequacy, effectiveness and alignment with the strategic direction of the organization.",
+      "requirements": [
+        "Conduct management reviews at planned intervals",
+        "Consider the status of actions from previous management reviews",
+        "Consider changes in external and internal issues relevant to the QMS",
+        "Consider information on the performance and effectiveness of the QMS including trends in customer satisfaction and feedback, extent to which quality objectives have been met, process performance and conformity of products and services, nonconformities and corrective actions, monitoring and measurement results, audit results, and performance of external providers",
+        "Consider the adequacy of resources",
+        "Consider the effectiveness of actions taken to address risks and opportunities",
+        "Consider opportunities for improvement",
+        "Management review outputs shall include decisions and actions related to opportunities for improvement, any need for changes to the QMS, and resource needs",
+        "Retain documented information as evidence of the results of management reviews"
+      ],
+      "audit_questions": [
+        "How often are management reviews conducted?",
+        "Does top management actively participate in management reviews?",
+        "Are all required inputs addressed in the review?",
+        "What outputs and actions result from management reviews?",
+        "Are management review actions tracked to completion?",
+        "Are management review records maintained?"
+      ],
+      "evidence_examples": [
+        "Management review meeting minutes",
+        "Management review agenda with required inputs",
+        "Action item tracking from management reviews",
+        "Performance data packages prepared for management review",
+        "Attendance records showing top management participation",
+        "Presentation slides or reports from management review"
+      ]
+    },
+    {
+      "number": "10.1",
+      "title": "General - Improvement",
+      "description": "The organization shall determine and select opportunities for improvement and implement any necessary actions to meet customer requirements and enhance customer satisfaction.",
+      "requirements": [
+        "Determine and select opportunities for improvement",
+        "Implement necessary actions to meet customer requirements and enhance customer satisfaction",
+        "Include improving products and services to meet requirements as well as to address future needs and expectations",
+        "Include correcting, preventing or reducing undesired effects",
+        "Include improving the performance and effectiveness of the QMS"
+      ],
+      "audit_questions": [
+        "How does the organization identify and select improvement opportunities?",
+        "How are improvement initiatives prioritized?",
+        "Can you provide examples of recent improvements?"
+      ],
+      "evidence_examples": [
+        "Improvement project registers",
+        "Lean or Six Sigma project documentation",
+        "Kaizen event records",
+        "Suggestion scheme records",
+        "Continuous improvement meeting minutes"
+      ]
+    },
+    {
+      "number": "10.2",
+      "title": "Nonconformity and corrective action",
+      "description": "When a nonconformity occurs, including any arising from complaints, the organization shall react to the nonconformity and as applicable take action to control and correct it and deal with the consequences.",
+      "requirements": [
+        "React to the nonconformity, and as applicable take action to control and correct it and deal with the consequences",
+        "Evaluate the need for action to eliminate the cause(s) of the nonconformity so that it does not recur or occur elsewhere by reviewing and analyzing the nonconformity, determining the causes, and determining if similar nonconformities exist or could potentially occur",
+        "Implement any action needed",
+        "Review the effectiveness of any corrective action taken",
+        "Update risks and opportunities determined during planning if necessary",
+        "Make changes to the quality management system if necessary",
+        "Corrective actions shall be appropriate to the effects of the nonconformities encountered",
+        "Retain documented information as evidence of the nature of the nonconformities, any subsequent actions taken, and the results of any corrective action"
+      ],
+      "audit_questions": [
+        "How does the organization handle nonconformities including customer complaints?",
+        "What is the process for determining root cause?",
+        "How are corrective actions identified and implemented?",
+        "How is the effectiveness of corrective actions verified?",
+        "Are corrective actions proportionate to the impact of the nonconformity?",
+        "Are trends in nonconformities analyzed?"
+      ],
+      "evidence_examples": [
+        "Corrective action procedure",
+        "Corrective action request (CAR) forms",
+        "Root cause analysis documentation (5-Why, fishbone, 8D)",
+        "Corrective action implementation evidence",
+        "Effectiveness verification records",
+        "Corrective action trending and metrics",
+        "Customer complaint investigation records"
+      ]
+    },
+    {
+      "number": "10.3",
+      "title": "Continual improvement",
+      "description": "The organization shall continually improve the suitability, adequacy and effectiveness of the quality management system.",
+      "requirements": [
+        "Continually improve the suitability, adequacy and effectiveness of the QMS",
+        "Consider the results of analysis and evaluation, and the outputs from management review, to determine if there are needs or opportunities to be addressed as part of continual improvement"
+      ],
+      "audit_questions": [
+        "How does the organization demonstrate continual improvement of the QMS?",
+        "How are improvement opportunities identified from analysis, evaluation, and management review?",
+        "What methodologies are used for continual improvement?",
+        "Can you show measurable improvements over time?"
+      ],
+      "evidence_examples": [
+        "Continual improvement programme documentation",
+        "Improvement trends over time (quality metrics, customer satisfaction, delivery)",
+        "Improvement project tracking and results",
+        "Benchmarking activities and results",
+        "Best practice sharing records",
+        "Management review outputs related to improvement"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,733 @@
+{
+  "standard": "IATF 16949:2016",
+  "title": "Quality management system requirements for automotive production and relevant service parts organizations",
+  "published": "2016-10-01",
+  "base_standard": "ISO 9001:2015",
+  "version": "1st Edition",
+  "notes": "IATF 16949:2016 incorporates the full text of ISO 9001:2015 and adds automotive-specific requirements. This file documents the automotive additions and enhancements beyond ISO 9001:2015.",
+  "clauses": [
+    {
+      "number": "4.4.1.1",
+      "title": "Conformance of Products and Processes",
+      "description": "The organization shall ensure conformance of all products and processes, including service parts and those that are outsourced, to all applicable customer, statutory, and regulatory requirements.",
+      "requirements": [
+        "Ensure conformance of all products and processes to customer, statutory, and regulatory requirements",
+        "Include service parts in the scope of conformance",
+        "Include outsourced processes in the scope of conformance",
+        "Apply a process approach including risk-based thinking to all operational processes"
+      ],
+      "audit_questions": [
+        "How does the organization ensure conformance of all products and processes?",
+        "Are outsourced processes included in the conformance scope?",
+        "Are service parts produced to the same quality standards as production parts?",
+        "How is risk-based thinking applied across operational processes?"
+      ],
+      "evidence_examples": [
+        "Process conformity records",
+        "Outsourced process compliance verification",
+        "Service parts quality records",
+        "Risk-based thinking documentation for operations"
+      ]
+    },
+    {
+      "number": "4.4.1.2",
+      "title": "Product Safety",
+      "description": "The organization shall have documented processes for the management of product safety-related products and manufacturing processes.",
+      "requirements": [
+        "Identify statutory and regulatory requirements for product safety",
+        "Identify and control safety-related characteristics in design and process FMEAs",
+        "Define responsibilities, escalation processes, and flow of information for product safety issues including top management notification",
+        "Identify and control special characteristics designated by the customer or determined by the organization as product safety related",
+        "Apply special approval for design and process FMEAs related to product safety",
+        "Implement reaction plans for product safety",
+        "Define responsibilities, escalation processes, and flow of information including top management notification and customer notification",
+        "Provide training for product safety to relevant personnel",
+        "Implement traceability requirements for product safety (minimum per the supply chain, lot-level traceability)",
+        "Transfer product safety knowledge for new product introductions",
+        "Include product safety in customer and supplier reviews"
+      ],
+      "audit_questions": [
+        "Is there a documented product safety process?",
+        "How are product safety-related characteristics identified and controlled?",
+        "What is the escalation process for product safety issues?",
+        "How is top management involved in product safety?",
+        "What traceability is maintained for safety-related products?",
+        "How are product safety requirements communicated through the supply chain?"
+      ],
+      "evidence_examples": [
+        "Product safety procedure documentation",
+        "Product safety characteristic identification in DFMEA and PFMEA",
+        "Product safety escalation and notification records",
+        "Product safety-related training records",
+        "Traceability records for safety-related products",
+        "Lessons learned and knowledge transfer records for product safety",
+        "Product safety review records with customers and suppliers"
+      ]
+    },
+    {
+      "number": "5.1.1.1",
+      "title": "Corporate Responsibility",
+      "description": "The organization shall define and implement corporate responsibility policies including, at a minimum, an anti-bribery policy, an employee code of conduct, and an ethics escalation policy.",
+      "requirements": [
+        "Define and implement an anti-bribery policy",
+        "Define and implement an employee code of conduct",
+        "Define and implement an ethics escalation policy (whistle-blower policy)"
+      ],
+      "audit_questions": [
+        "Does the organization have documented corporate responsibility policies?",
+        "Is there an anti-bribery policy and how is it communicated?",
+        "Is there a code of conduct for employees?",
+        "Is there a whistle-blower or ethics escalation policy?"
+      ],
+      "evidence_examples": [
+        "Anti-bribery policy document",
+        "Employee code of conduct",
+        "Ethics escalation (whistle-blower) policy",
+        "Communication and awareness records for these policies",
+        "Compliance training records"
+      ]
+    },
+    {
+      "number": "5.3.1",
+      "title": "Organizational Roles, Responsibilities, and Authorities - Supplemental",
+      "description": "Top management shall assign personnel with responsibility and authority for ensuring that customer requirements are met, including special characteristics, quality objectives, corrective and preventive actions, product design, capacity analysis, logistics, customer scorecards, and customer portals.",
+      "requirements": [
+        "Assign personnel with responsibility and authority for ensuring customer requirements are met",
+        "Assign personnel responsible for selection of special characteristics, setting quality objectives, training, corrective/preventive actions, product design and development, capacity analysis, logistics, and customer scorecards/portals"
+      ],
+      "audit_questions": [
+        "Are responsibilities clearly assigned for customer-specific functions?",
+        "Who is responsible for managing customer portals and scorecards?",
+        "Who has responsibility for special characteristics designation?",
+        "Are these responsibilities documented and communicated?"
+      ],
+      "evidence_examples": [
+        "Responsibility matrix for customer-specific functions",
+        "Organizational charts showing assigned responsibilities",
+        "Job descriptions with automotive-specific role requirements"
+      ]
+    },
+    {
+      "number": "6.1.2.1",
+      "title": "Risk Analysis",
+      "description": "The organization shall include in its risk analysis, at a minimum, lessons learned from product recalls, product audits, field returns and repairs, complaints, scrap, and rework.",
+      "requirements": [
+        "Include lessons learned from product recalls in risk analysis",
+        "Include product audit results in risk analysis",
+        "Include field returns and repairs data in risk analysis",
+        "Include customer complaints analysis in risk analysis",
+        "Include scrap and rework data in risk analysis",
+        "Retain documented information as evidence of risk analysis results"
+      ],
+      "audit_questions": [
+        "Does the risk analysis include lessons learned from recalls, audits, complaints, scrap, and rework?",
+        "How are risk analysis results documented and used?",
+        "How frequently is the risk analysis updated?",
+        "Are risk analysis results used to improve processes?"
+      ],
+      "evidence_examples": [
+        "Risk analysis documentation including required inputs",
+        "Product recall lessons learned register",
+        "Field return and warranty data analysis",
+        "Scrap and rework trend analysis",
+        "Complaint trend data used in risk analysis"
+      ]
+    },
+    {
+      "number": "6.1.2.2",
+      "title": "Preventive Action",
+      "description": "The organization shall determine and implement action(s) to eliminate the causes of potential nonconformities in order to prevent their occurrence. Preventive actions shall be appropriate to the severity of the potential issues.",
+      "requirements": [
+        "Determine potential nonconformities and their causes",
+        "Evaluate the need for action to prevent occurrence of nonconformities",
+        "Determine and implement preventive action needed",
+        "Review the effectiveness of preventive actions taken",
+        "Use lessons learned for prevention in similar processes",
+        "Actions shall be appropriate to the severity of potential issues"
+      ],
+      "audit_questions": [
+        "How does the organization identify potential nonconformities?",
+        "What methods are used for preventive action (FMEA, error-proofing, etc.)?",
+        "How is the effectiveness of preventive actions verified?",
+        "Are lessons learned shared across similar processes?"
+      ],
+      "evidence_examples": [
+        "Preventive action documentation and records",
+        "FMEA updates as a preventive tool",
+        "Error-proofing (poka-yoke) implementation records",
+        "Lessons learned databases and cross-process application records"
+      ]
+    },
+    {
+      "number": "7.1.3.1",
+      "title": "Plant, Facility, and Equipment Planning",
+      "description": "The organization shall use a multidisciplinary approach including risk identification and risk mitigation methods for developing and improving plant, facility, and equipment plans.",
+      "requirements": [
+        "Use a multidisciplinary approach for plant, facility, and equipment planning",
+        "Incorporate risk identification and mitigation methods in facility planning",
+        "Optimize material flow, material handling, and value-added use of floor space",
+        "Optimize synchronous material flow and facilitate value-added manufacturing",
+        "Evaluate feasibility of manufacturing and planning for manufacturing effectiveness"
+      ],
+      "audit_questions": [
+        "How are plant and facility layouts planned to optimize material flow?",
+        "Is a multidisciplinary approach used for facility and equipment planning?",
+        "How is risk identification incorporated into plant planning?",
+        "How is manufacturing feasibility evaluated?"
+      ],
+      "evidence_examples": [
+        "Plant layout drawings with material flow analysis",
+        "Facility risk assessment documentation",
+        "Multidisciplinary team meeting records for facility planning",
+        "Manufacturing feasibility studies",
+        "Value stream maps"
+      ]
+    },
+    {
+      "number": "7.1.5.1.1",
+      "title": "Measurement System Analysis (MSA)",
+      "description": "Statistical studies shall be conducted to analyze the variation present in the results of each type of inspection, measurement, and test equipment system identified in the control plan.",
+      "requirements": [
+        "Conduct statistical studies to analyze measurement system variation for all equipment identified in the control plan",
+        "Apply analytical methods and acceptance criteria conforming to customer reference manuals on MSA",
+        "Use alternative analytical methods only with customer approval",
+        "Retain records of customer acceptance of alternative methods",
+        "Perform Gage R&R, bias, linearity, and stability studies as applicable"
+      ],
+      "audit_questions": [
+        "Are measurement system analyses performed for all measurement systems in the control plan?",
+        "What methods are used for MSA (Gage R&R, bias, linearity, stability)?",
+        "Do MSA results conform to customer reference manual requirements?",
+        "Are MSA studies current and repeated at required intervals?",
+        "What action is taken when MSA results are unacceptable?"
+      ],
+      "evidence_examples": [
+        "Gage R&R study reports",
+        "Bias, linearity, and stability study results",
+        "MSA schedule and completion tracking",
+        "Customer approval for alternative MSA methods",
+        "Corrective action records for unacceptable MSA results",
+        "Attribute agreement analysis records"
+      ]
+    },
+    {
+      "number": "7.2.1",
+      "title": "Competence - Supplemental",
+      "description": "The organization shall establish and maintain a documented process for identifying training needs including awareness and achieving competence of all personnel performing activities affecting product quality and process requirements.",
+      "requirements": [
+        "Establish a documented process for identifying training needs",
+        "Achieve competence of all personnel affecting product quality",
+        "Personnel performing specific assigned tasks shall be qualified as required, with particular attention to customer requirements"
+      ],
+      "audit_questions": [
+        "Is there a documented training needs analysis process?",
+        "How is competence verified for personnel affecting product quality?",
+        "Are customer-specific training requirements identified and met?",
+        "How are training records maintained?"
+      ],
+      "evidence_examples": [
+        "Documented training needs identification process",
+        "Training matrix showing required vs. completed training",
+        "Competence verification records",
+        "Customer-specific training requirement tracking",
+        "On-the-job training records and effectiveness evaluations"
+      ]
+    },
+    {
+      "number": "7.2.3",
+      "title": "Internal Auditor Competency",
+      "description": "The organization shall have a documented process to verify that internal auditors are competent, considering customer-specific requirements.",
+      "requirements": [
+        "Maintain a list of qualified internal auditors",
+        "Demonstrate internal auditor competence in understanding the automotive process approach for auditing (including risk-based thinking)",
+        "Demonstrate internal auditor competence in understanding applicable customer-specific requirements",
+        "Demonstrate internal auditor competence in understanding ISO 9001 and IATF 16949 requirements applicable to the scope of audit",
+        "Demonstrate internal auditor competence in understanding applicable core tools (APQP, FMEA, MSA, SPC, PPAP)",
+        "Demonstrate internal auditor competence in understanding how to plan, conduct, report, and close out audit findings",
+        "QMS auditors, manufacturing process auditors, and product auditors shall each have specific competencies demonstrated"
+      ],
+      "audit_questions": [
+        "Is there a documented process for internal auditor qualification?",
+        "What competencies are required for internal auditors?",
+        "Are internal auditors competent in core tools (APQP, FMEA, MSA, SPC, PPAP)?",
+        "Are separate competencies maintained for QMS, process, and product auditors?",
+        "How is ongoing auditor competence development managed?"
+      ],
+      "evidence_examples": [
+        "Internal auditor qualification records and criteria",
+        "List of qualified internal auditors by audit type",
+        "Auditor training records (ISO 9001, IATF 16949, core tools)",
+        "Auditor competence assessment records",
+        "Lead auditor supervision records for auditor development"
+      ]
+    },
+    {
+      "number": "8.3.2.1",
+      "title": "Design and Development Planning - Supplemental (APQP)",
+      "description": "The organization shall ensure that design and development planning includes all affected stakeholders within the organization and as appropriate its supply chain. The organization shall use a multidisciplinary approach for product realization including design and development of special characteristics, development and review of FMEAs, development and review of control plans.",
+      "requirements": [
+        "Implement Advanced Product Quality Planning (APQP) or equivalent product development process",
+        "Use a multidisciplinary approach for product realization",
+        "Include design and development of special characteristics in planning",
+        "Include development and review of FMEAs in planning",
+        "Include development and review of control plans in planning",
+        "Include project management in product design and development planning",
+        "Include all affected stakeholders in the organization and supply chain"
+      ],
+      "audit_questions": [
+        "Is APQP or an equivalent structured product development process used?",
+        "Is a multidisciplinary team (cross-functional) involved in product realization?",
+        "How are FMEAs and control plans developed and reviewed during the APQP process?",
+        "How are special characteristics identified and managed through APQP?",
+        "How is the supply chain involved in the product development process?"
+      ],
+      "evidence_examples": [
+        "APQP phase gate review records",
+        "Multidisciplinary team membership and meeting minutes",
+        "Design and Process FMEA documents",
+        "Control plan documents",
+        "Project timing plans with milestone tracking",
+        "Special characteristics identification and tracking"
+      ]
+    },
+    {
+      "number": "8.3.3.3",
+      "title": "Special Characteristics",
+      "description": "The organization shall use a multidisciplinary approach to establish, document, and implement its processes to identify special characteristics, including those determined by the customer and risk analysis performed by the organization.",
+      "requirements": [
+        "Use a multidisciplinary approach to identify special characteristics",
+        "Include customer-designated special characteristics",
+        "Include special characteristics identified through risk analysis by the organization",
+        "Document all special characteristics in engineering drawings, FMEAs, control plans, and work instructions/standard operator instructions",
+        "Use customer-specified marking and notation for special characteristics where required",
+        "Identify special characteristics with specific marking on documents and records including SPC where applicable",
+        "Include special characteristics in process control plans with specified controls"
+      ],
+      "audit_questions": [
+        "How are special characteristics identified (customer-designated and organization-determined)?",
+        "Are special characteristics properly documented in drawings, FMEAs, and control plans?",
+        "Are customer-specified markings used for special characteristics?",
+        "How are special characteristics controlled during production?",
+        "Is SPC applied to special characteristics as required?"
+      ],
+      "evidence_examples": [
+        "Special characteristics list or matrix",
+        "Engineering drawings with special characteristic designation",
+        "DFMEA and PFMEA with special characteristics highlighted",
+        "Control plans with special characteristic controls identified",
+        "Work instructions referencing special characteristics",
+        "SPC charts for special characteristics"
+      ]
+    },
+    {
+      "number": "8.3.4.4",
+      "title": "Product Approval Process (PPAP)",
+      "description": "The organization shall establish, implement, and maintain a product and manufacturing approval process conforming to requirements defined by the customer.",
+      "requirements": [
+        "Establish a product and manufacturing approval process (PPAP) conforming to customer requirements",
+        "Approve externally provided products and services per PPAP prior to production part submission to the customer",
+        "Obtain documented product approval from customer prior to shipment",
+        "Retain records of PPAP approval",
+        "Ensure PPAP includes required elements as defined by customer (design records, FMEA, control plan, MSA, dimensional results, material/performance test results, etc.)",
+        "Obtain customer approval for any changes that may affect PPAP approval"
+      ],
+      "audit_questions": [
+        "Is a PPAP process established conforming to customer requirements?",
+        "Are supplier PPAPs approved prior to the organization's PPAP submission?",
+        "Is documented product approval obtained from the customer before shipment?",
+        "What PPAP elements are submitted and how is the submission level determined?",
+        "How are changes managed that could affect PPAP status?",
+        "Are PPAP records retained for the required period?"
+      ],
+      "evidence_examples": [
+        "Part Submission Warrant (PSW) - approved",
+        "PPAP submission packages with all required elements",
+        "Supplier PPAP approval records",
+        "PPAP change notification and re-submission records",
+        "Customer notification of changes affecting PPAP",
+        "PPAP element tracking checklist",
+        "Dimensional results, material test results, performance test results"
+      ]
+    },
+    {
+      "number": "8.5.1.1",
+      "title": "Control Plans",
+      "description": "The organization shall develop control plans at the system, subsystem, component, and/or material level for the relevant manufacturing site and all products supplied, including those for processes producing bulk materials as well as parts.",
+      "requirements": [
+        "Develop control plans at system, subsystem, component, and/or material level",
+        "Develop control plans for pre-launch and production phases as outputs of the design FMEA and manufacturing process FMEA",
+        "Include in the control plan: controls used for manufacturing process control including verification of job set-ups, first-off/last-off part validation, methods for monitoring control of special characteristics, required reaction plans when nonconforming product is detected or process becomes statistically unstable, and customer-required information",
+        "Review and update control plans when specified trigger events occur (customer complaint, product or process change, risk analysis update, FMEA updates, lessons learned, etc.)",
+        "Obtain customer approval when required",
+        "Reference all measurement and test equipment in the control plan for MSA purposes"
+      ],
+      "audit_questions": [
+        "Are control plans developed for pre-launch and production?",
+        "Do control plans address special characteristics with appropriate controls?",
+        "Are reaction plans defined in the control plans?",
+        "Are control plans reviewed and updated for trigger events?",
+        "Is customer approval obtained for control plans when required?",
+        "Are control plans consistent with PFMEA and process flow diagrams?"
+      ],
+      "evidence_examples": [
+        "Pre-launch and production control plans",
+        "Control plan review and revision records",
+        "Cross-reference verification between PFMEA, process flow, and control plan",
+        "Customer approval records for control plans",
+        "Reaction plan implementation records",
+        "Control plan update records for trigger events"
+      ]
+    },
+    {
+      "number": "8.5.1.2",
+      "title": "Standardized Work - Operator Instructions and Visual Standards",
+      "description": "The organization shall ensure that standardized work documents are communicated to and understood by employees responsible for performing the work.",
+      "requirements": [
+        "Develop standardized work/operator instructions from the QMS, control plan, and product realization process",
+        "Ensure documents are accessible at the point of use",
+        "Include rules for operator safety",
+        "Ensure documents are communicated to and understood by employees who perform the work",
+        "Standardized work documents shall be legible and presented in a language understood by the operator",
+        "Include visual standards where applicable"
+      ],
+      "audit_questions": [
+        "Are standardized work instructions available at the point of use?",
+        "Are work instructions derived from the control plan?",
+        "Are work instructions in a language understood by operators?",
+        "How is understanding of work instructions verified?",
+        "Are visual standards used where applicable?"
+      ],
+      "evidence_examples": [
+        "Standardized work instructions at workstations",
+        "Visual standards and boundary samples",
+        "Operator training records on work instructions",
+        "Work instruction review and update records",
+        "Point-of-use verification evidence"
+      ]
+    },
+    {
+      "number": "8.5.1.5",
+      "title": "Total Productive Maintenance (TPM)",
+      "description": "The organization shall develop, implement, and maintain a documented total productive maintenance system.",
+      "requirements": [
+        "Identify process equipment necessary to produce conforming product at required volume",
+        "Maintain availability of replacement parts for identified equipment",
+        "Provide resources for machine, equipment, and facility maintenance",
+        "Implement planned preventive and predictive maintenance activities",
+        "Use packaging and preservation of equipment, tooling, and gaging",
+        "Include customer-specific requirements in maintenance programme",
+        "Use planned maintenance objectives (e.g., OEE, MTBF, MTTR) to measure effectiveness and implement improvements",
+        "Perform regular overhauls of equipment and tooling",
+        "Include equipment and tooling condition monitoring in the maintenance programme"
+      ],
+      "audit_questions": [
+        "Is there a documented total productive maintenance system?",
+        "Are preventive and predictive maintenance activities planned and executed?",
+        "How is equipment maintenance effectiveness measured (OEE, MTBF, MTTR)?",
+        "Are replacement parts available for critical equipment?",
+        "How is equipment condition monitored?",
+        "Are customer-specific maintenance requirements met?"
+      ],
+      "evidence_examples": [
+        "TPM programme documentation",
+        "Preventive maintenance schedules and completion records",
+        "Predictive maintenance records (vibration analysis, thermography, oil analysis)",
+        "OEE, MTBF, and MTTR calculations and trend data",
+        "Spare parts inventory for critical equipment",
+        "Equipment condition monitoring records",
+        "Maintenance effectiveness improvement plans"
+      ]
+    },
+    {
+      "number": "8.5.1.6",
+      "title": "Management of Production Tooling and Manufacturing, Test, Inspection Tooling and Equipment",
+      "description": "The organization shall provide resources for the design, fabrication, and verification activities for production and service tooling and gages.",
+      "requirements": [
+        "Provide resources for tool and gage design, fabrication, and verification",
+        "Establish and implement a system for production tooling management including maintenance and repair facilities and personnel, storage and recovery, set-up, tool-change programmes for perishable tools, tool design modification documentation and revision control, tool modification and revision to documentation",
+        "Implement tool identification including status (production, repair, disposal)",
+        "Verify customer-owned tooling is permanently marked so ownership is visible",
+        "Implement a system to monitor these activities if work is outsourced"
+      ],
+      "audit_questions": [
+        "Is there a documented production tooling management system?",
+        "How is tooling identified and tracked (status, location, ownership)?",
+        "How are tool changes and modifications controlled?",
+        "Are customer-owned tools permanently marked and tracked?",
+        "How is outsourced tooling management monitored?"
+      ],
+      "evidence_examples": [
+        "Tooling management procedure",
+        "Tool inventory and tracking records",
+        "Tool maintenance and repair records",
+        "Tool modification and revision control records",
+        "Customer-owned tooling identification records",
+        "Outsourced tooling monitoring records",
+        "Perishable tool change programme records"
+      ]
+    },
+    {
+      "number": "8.5.6.1",
+      "title": "Control of Changes - Supplemental",
+      "description": "The organization shall have a documented process to control and react to changes that impact product realization including changes initiated by the organization, the customer, or any supplier.",
+      "requirements": [
+        "Establish a documented process to control and react to changes impacting product realization",
+        "Evaluate the effects of all changes including supplier-initiated changes",
+        "Validate changes before implementation to verify there is no adverse effect on customer requirements",
+        "Obtain customer written approval or documented waiver before production implementation where required by customer",
+        "Perform additional verification or identification requirements such as pilot production runs and new product validation for design changes and manufacturing process changes",
+        "Notify the customer of any planned product realization changes after the most recent product approval",
+        "For proprietary designs, evaluate changes with the customer if the change affects form, fit, function, performance, and/or durability",
+        "Retain documented verification and validation records for changes"
+      ],
+      "audit_questions": [
+        "Is there a documented process for controlling changes to product realization?",
+        "How are changes evaluated for their impact on product realization?",
+        "Is customer approval obtained prior to implementation of changes?",
+        "How are supplier-initiated changes managed?",
+        "Are verification and validation activities performed for changes?",
+        "How are change records maintained?"
+      ],
+      "evidence_examples": [
+        "Change management procedure documentation",
+        "Engineering change request and approval records",
+        "Customer change approval records",
+        "Change validation and verification records (trial run results)",
+        "Supplier change notification and assessment records",
+        "Updated PPAP submissions for changes"
+      ]
+    },
+    {
+      "number": "8.7.1.4",
+      "title": "Control of Reworked Product",
+      "description": "The organization shall utilize risk analysis (such as FMEA) methodology to assess risks in the rework process prior to a decision to rework the product.",
+      "requirements": [
+        "Use risk analysis (e.g., FMEA) methodology to assess risks in the rework process",
+        "Develop a rework procedure or work instruction accessible to and utilized by appropriate personnel",
+        "Perform rework in accordance with a documented procedure or work instruction",
+        "Re-inspect reworked product per the original control plan and inspection criteria",
+        "Retain documented information of rework quantity, disposition, disposition date, and applicable traceability information",
+        "Obtain customer approval for rework when required"
+      ],
+      "audit_questions": [
+        "Is risk analysis performed before deciding to rework product?",
+        "Are there documented procedures or work instructions for rework operations?",
+        "How is reworked product re-inspected and verified?",
+        "Are rework records maintained with required information?",
+        "Is customer approval obtained for rework when required?"
+      ],
+      "evidence_examples": [
+        "Rework risk analysis (FMEA or equivalent)",
+        "Rework procedures and work instructions",
+        "Re-inspection records for reworked product",
+        "Rework tracking records (quantity, date, traceability)",
+        "Customer approval for rework records"
+      ]
+    },
+    {
+      "number": "9.1.1.1",
+      "title": "Monitoring and Measurement of Manufacturing Processes (SPC)",
+      "description": "The organization shall perform process studies on all new manufacturing processes to verify process capability and to provide additional input for process control.",
+      "requirements": [
+        "Perform process studies on all new manufacturing processes including new or revised parts and processes",
+        "Verify process capability and provide input for process control including special characteristics",
+        "Ensure manufacturing process capability or performance meets customer requirements (Cpk, Ppk)",
+        "Maintain manufacturing process capability or performance as specified in customer part approval requirements",
+        "Implement the control plan and process flow diagram for specified processes including adherence to specified measurement techniques, sampling plans, acceptance criteria, and reaction plans",
+        "Record significant process events (tool change, machine repair) on control charts",
+        "Initiate reaction plan from the control plan for characteristics that are either not statistically capable or are statistically unstable",
+        "Include containment of product and 100% inspection as applicable in reaction plans",
+        "Complete corrective action plan with defined timeline and assigned responsibilities to ensure process becomes stable and capable"
+      ],
+      "audit_questions": [
+        "Are process capability studies performed for new manufacturing processes?",
+        "Do process capability results meet customer requirements (Cpk, Ppk)?",
+        "Is SPC applied to special characteristics as defined in the control plan?",
+        "Are reaction plans implemented when processes are out of control or not capable?",
+        "Are significant process events recorded on control charts?",
+        "What actions are taken when processes do not meet capability requirements?"
+      ],
+      "evidence_examples": [
+        "Process capability study reports (Cpk, Ppk calculations)",
+        "SPC control charts for special characteristics",
+        "Reaction plan activation records",
+        "Corrective action plans for incapable processes",
+        "Process event notations on control charts",
+        "Customer-required capability data (Ppk for initial studies, Cpk for ongoing)",
+        "100% inspection records when capability requirements are not met"
+      ]
+    },
+    {
+      "number": "9.2.2.1",
+      "title": "Internal Audit Programme",
+      "description": "The organization shall have a documented internal audit process that includes development and implementation of a programme covering the complete quality management system including QMS audits, manufacturing process audits, and product audits.",
+      "requirements": [
+        "Include QMS audits, manufacturing process audits, and product audits in the internal audit programme",
+        "Audit the complete QMS to IATF 16949 at least once every calendar year",
+        "Audit each manufacturing process at least every calendar year",
+        "Audit each product at a customer-specified frequency or if not specified, at a frequency determined by the organization",
+        "Prioritize audit frequency based on internal and external performance data, process complexity, and risk analysis",
+        "For software-embedded products, include software capability assessment in the audit programme",
+        "Increase audit frequency when internal/external nonconformities or customer complaints occur"
+      ],
+      "audit_questions": [
+        "Does the internal audit programme include QMS, manufacturing process, and product audits?",
+        "Is the complete QMS audited to IATF 16949 at least once per year?",
+        "Are all manufacturing processes audited at least annually?",
+        "Is audit frequency adjusted based on performance and risk?",
+        "Are product audits conducted at required frequencies?",
+        "How are audit results used for improvement?"
+      ],
+      "evidence_examples": [
+        "Internal audit programme/schedule covering QMS, process, and product audits",
+        "QMS audit reports covering all IATF 16949 requirements",
+        "Manufacturing process audit reports (layered process audits)",
+        "Product audit reports with dimensional and functional results",
+        "Audit frequency adjustment justification records",
+        "Follow-up audit records for nonconformities"
+      ]
+    },
+    {
+      "number": "9.1.2.1",
+      "title": "Customer Satisfaction - Supplemental",
+      "description": "Customer satisfaction with the organization shall be monitored through continual evaluation of internal and external performance indicators to ensure compliance with the product and process specifications and other customer requirements.",
+      "requirements": [
+        "Monitor customer satisfaction through evaluation of internal and external performance indicators",
+        "Performance indicators shall be based on objective evidence and include but not be limited to delivered part quality performance, customer disruptions including field returns, delivery schedule performance (including premium freight), and customer notifications related to quality or delivery issues",
+        "Monitor manufacturing process performance to demonstrate compliance with customer requirements for product quality and process efficiency",
+        "Include review of customer portals and customer scorecards where provided"
+      ],
+      "audit_questions": [
+        "What internal and external indicators are used to monitor customer satisfaction?",
+        "How is delivered part quality performance tracked?",
+        "How is on-time delivery performance monitored?",
+        "Are customer scorecards and portals regularly reviewed?",
+        "How are customer disruptions and field returns analyzed?",
+        "What is the premium freight occurrence rate?"
+      ],
+      "evidence_examples": [
+        "Customer scorecard review records",
+        "Delivered part quality metrics (PPM, defect rates)",
+        "Delivery performance metrics",
+        "Customer complaint and field return trending",
+        "Premium freight tracking and analysis",
+        "Customer portal review records",
+        "Customer disruption reports and analysis"
+      ]
+    },
+    {
+      "number": "8.4.2.3",
+      "title": "Statutory and Regulatory Requirements",
+      "description": "The organization shall document its process to ensure that purchased products, processes, and services conform to applicable statutory and regulatory requirements in the country of receipt, country of shipment, and customer-identified country of destination, if provided.",
+      "requirements": [
+        "Ensure purchased products conform to statutory and regulatory requirements in the country of receipt",
+        "Ensure purchased products conform to statutory and regulatory requirements in the country of shipment",
+        "Ensure purchased products conform to requirements in the customer-identified country of destination",
+        "Include compliance with environmental and safety regulations for purchased materials",
+        "If customer defines special controls for certain products, ensure they are implemented and maintained including at suppliers"
+      ],
+      "audit_questions": [
+        "How are statutory and regulatory requirements identified for purchased products?",
+        "How is compliance ensured for country of receipt, shipment, and destination?",
+        "Are environmental and safety regulations considered for purchased materials?",
+        "How are customer-specified special controls flowed down to suppliers?"
+      ],
+      "evidence_examples": [
+        "Regulatory requirement identification for purchased products",
+        "International Material Data System (IMDS) submissions",
+        "REACH, RoHS, and conflict minerals compliance records",
+        "Country-specific regulatory compliance verification",
+        "Customer special controls flowdown records"
+      ]
+    },
+    {
+      "number": "10.2.3",
+      "title": "Problem Solving",
+      "description": "The organization shall have a documented process for problem solving including root cause analysis, implementation of containment actions, and verification of effectiveness.",
+      "requirements": [
+        "Establish a documented process for problem solving",
+        "Use defined approaches for various types of problems and scales (e.g., 8D, A3, 5-Why, fishbone)",
+        "Include interim containment actions to protect the customer from further receipt of nonconforming product",
+        "Perform root cause analysis using methodology, analysis, and results documented",
+        "Implement systemic corrective actions including updates to FMEAs and control plans",
+        "Verify effectiveness of implemented corrective actions",
+        "Review and update applicable documented information (work instructions, PFMEA, control plans) as needed",
+        "Where the customer has prescribed specific problem-solving methods, formats, or reporting systems, use those as required"
+      ],
+      "audit_questions": [
+        "Is there a documented problem-solving process?",
+        "What problem-solving methodologies are used (8D, A3, 5-Why)?",
+        "How are containment actions implemented and verified?",
+        "How is root cause determined and documented?",
+        "Are corrective actions implemented systemically (FMEA, control plan updates)?",
+        "How is corrective action effectiveness verified?",
+        "Are customer-prescribed problem-solving formats used when required?"
+      ],
+      "evidence_examples": [
+        "Problem-solving procedure documentation",
+        "8D reports or equivalent problem-solving reports",
+        "Root cause analysis documentation (5-Why, fishbone, fault tree)",
+        "Containment action records and verification",
+        "PFMEA and control plan updates resulting from corrective actions",
+        "Effectiveness verification records",
+        "Customer-specific format problem-solving reports"
+      ]
+    },
+    {
+      "number": "10.2.4",
+      "title": "Error-Proofing",
+      "description": "The organization shall have a documented process for determining the use of appropriate error-proofing methodologies. Details of the method used shall be documented in the process risk analysis (PFMEA) and test frequencies shall be documented in the control plan.",
+      "requirements": [
+        "Establish a documented process for determining the use of error-proofing methodologies",
+        "Document error-proofing methods in the process risk analysis (PFMEA)",
+        "Document error-proofing test frequencies in the control plan",
+        "Include verification of error-proofing devices at defined frequencies",
+        "Include challenge parts (master parts, golden samples) for verification of error-proofing devices",
+        "Define a reaction plan for when error-proofing devices are found to be non-functional",
+        "Include special attention to operator safety in error-proofing design"
+      ],
+      "audit_questions": [
+        "Is there a documented process for error-proofing?",
+        "Are error-proofing devices referenced in the PFMEA and control plan?",
+        "How frequently are error-proofing devices verified?",
+        "Are challenge parts available for error-proofing device verification?",
+        "What is the reaction plan when an error-proofing device fails?",
+        "How is product produced since the last verified check of the error-proofing device handled?"
+      ],
+      "evidence_examples": [
+        "Error-proofing process documentation",
+        "PFMEA entries referencing error-proofing controls",
+        "Control plan entries for error-proofing verification frequencies",
+        "Error-proofing device verification records",
+        "Challenge part (master sample) records and traceability",
+        "Reaction plan activation records for failed error-proofing devices",
+        "Error-proofing device maintenance and repair records"
+      ]
+    },
+    {
+      "number": "8.5.2.1",
+      "title": "Identification and Traceability - Supplemental",
+      "description": "The purpose of traceability is to support identification of start and stop points for customer-received or field product that may contain nonconformities related to quality and/or safety.",
+      "requirements": [
+        "Implement identification and traceability to support identification of start and stop points for product related to quality and/or safety nonconformities",
+        "Conduct analysis of traceability to identify trends and patterns in nonconformities received from external providers, from internal process, and from the field",
+        "Maintain traceability as appropriate to meet delivery timing and customer risk requirements",
+        "Maintain identification of product status throughout the manufacturing process"
+      ],
+      "audit_questions": [
+        "How is product identification maintained through the manufacturing process?",
+        "How is traceability used to support containment activities?",
+        "Can start and stop points be identified for potentially nonconforming product?",
+        "Is traceability analysis used to identify trends and patterns?",
+        "Does traceability meet customer and regulatory requirements?"
+      ],
+      "evidence_examples": [
+        "Traceability records (lot, batch, serial number tracking)",
+        "Containment records showing use of traceability data",
+        "Traceability analysis reports for nonconformity trends",
+        "Product status identification throughout the process",
+        "Customer-specific traceability requirements compliance evidence"
+      ]
+    }
+  ]
+}

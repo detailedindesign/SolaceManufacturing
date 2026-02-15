@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Inspections - SolaceManufacturing{% endblock %}
+{% block page_title %}Inspections{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Filters & Create -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Filter controls -->
+        <div class="lg:col-span-2 bg-mfg-card border border-mfg-border rounded-lg p-4">
+            <h3 class="text-sm font-semibold text-gray-300 mb-3">Filter Inspections</h3>
+            <form class="flex flex-wrap gap-3"
+                  hx-get="/api/inspections/table"
+                  hx-target="#inspection-results"
+                  hx-trigger="change, submit"
+                  hx-swap="innerHTML">
+                <select name="type"
+                        class="bg-gray-800 border border-mfg-border text-gray-300 text-sm rounded px-3 py-2 focus:border-cyan-500 focus:outline-none">
+                    <option value="">All Types</option>
+                    <option value="incoming">Incoming</option>
+                    <option value="in_process">In-Process</option>
+                    <option value="final">Final</option>
+                </select>
+                <select name="status"
+                        class="bg-gray-800 border border-mfg-border text-gray-300 text-sm rounded px-3 py-2 focus:border-cyan-500 focus:outline-none">
+                    <option value="">All Statuses</option>
+                    <option value="open">Open</option>
+                    <option value="submitted">Submitted</option>
+                    <option value="accepted">Accepted</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+                <button type="submit"
+                        class="bg-cyan-600 hover:bg-cyan-700 text-white text-sm px-4 py-2 rounded transition-colors">
+                    Apply
+                </button>
+            </form>
+        </div>
+
+        <!-- Create form -->
+        <div class="bg-mfg-card border border-mfg-border rounded-lg p-4">
+            <h3 class="text-sm font-semibold text-gray-300 mb-3">New Inspection</h3>
+            <form hx-post="/api/inspections/create"
+                  hx-target="#inspection-results"
+                  hx-swap="innerHTML"
+                  class="space-y-2">
+                <select name="type" required
+                        class="w-full bg-gray-800 border border-mfg-border text-gray-300 text-sm rounded px-3 py-1.5 focus:border-cyan-500 focus:outline-none">
+                    <option value="incoming">Incoming</option>
+                    <option value="in_process">In-Process</option>
+                    <option value="final">Final</option>
+                </select>
+                <input type="text" name="part_number" placeholder="Part Number" required
+                       class="w-full bg-gray-800 border border-mfg-border text-gray-300 text-sm rounded px-3 py-1.5 placeholder-gray-600 focus:border-cyan-500 focus:outline-none">
+                <input type="text" name="lot_id" placeholder="Lot ID (optional)"
+                       class="w-full bg-gray-800 border border-mfg-border text-gray-300 text-sm rounded px-3 py-1.5 placeholder-gray-600 focus:border-cyan-500 focus:outline-none">
+                <input type="text" name="inspector" placeholder="Inspector"
+                       class="w-full bg-gray-800 border border-mfg-border text-gray-300 text-sm rounded px-3 py-1.5 placeholder-gray-600 focus:border-cyan-500 focus:outline-none">
+                <button type="submit"
+                        class="w-full bg-cyan-600 hover:bg-cyan-700 text-white text-sm px-4 py-1.5 rounded transition-colors">
+                    Create Inspection
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Inspection table -->
+    <div class="bg-mfg-card border border-mfg-border rounded-lg overflow-hidden">
+        <div id="inspection-results">
+            {% include "partials/inspection_table.html" %}
+        </div>
+    </div>
+</div>
+{% endblock %}

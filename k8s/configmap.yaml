@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: solace-config
+data:
+  SOLACE_DATABASE_URL: "postgresql://solace:solace@postgres:5432/solace_manufacturing"
+  SOLACE_AUTH_ENABLED: "true"
+  SOLACE_LOG_LEVEL: "INFO"
+  SOLACE_LOG_FORMAT: "json"
+  SOLACE_METRICS_ENABLED: "true"
+  SOLACE_CORS_ORIGINS: '["https://your-domain.com"]'
+  SOLACE_RATE_LIMIT_PER_MINUTE: "120"

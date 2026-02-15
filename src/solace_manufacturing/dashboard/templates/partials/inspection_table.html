@@ -1,0 +1,97 @@
+<!-- HTMX partial: Inspection table rows -->
+<!-- Loaded via: GET /api/inspections/table?type=...&status=...&page=... -->
+
+<table class="w-full text-sm" id="inspection-table">
+    <thead>
+        <tr class="border-b border-mfg-border text-gray-500 text-xs uppercase">
+            <th class="py-3 px-4 text-left">ID</th>
+            <th class="py-3 px-4 text-left">Type</th>
+            <th class="py-3 px-4 text-left">Part Number</th>
+            <th class="py-3 px-4 text-left">Lot</th>
+            <th class="py-3 px-4 text-left">Status</th>
+            <th class="py-3 px-4 text-left">Verdict</th>
+            <th class="py-3 px-4 text-left">Measurements</th>
+            <th class="py-3 px-4 text-left">Inspector</th>
+            <th class="py-3 px-4 text-left">Date</th>
+            <th class="py-3 px-4 text-left">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for insp in inspections %}
+        <tr class="border-b border-mfg-border/50 hover:bg-gray-800/30 transition-colors">
+            <td class="py-2.5 px-4 font-mono text-xs">
+                <a href="/inspections/{{ insp.id }}" class="text-cyan-400 hover:text-cyan-300">
+                    {{ insp.id[:8] }}
+                </a>
+            </td>
+            <td class="py-2.5 px-4">
+                <span class="px-2 py-0.5 rounded text-xs
+                    {% if insp.type == 'incoming' %}bg-blue-900/50 text-blue-300
+                    {% elif insp.type == 'in_process' %}bg-yellow-900/50 text-yellow-300
+                    {% else %}bg-green-900/50 text-green-300{% endif %}">
+                    {{ insp.type }}
+                </span>
+            </td>
+            <td class="py-2.5 px-4 font-medium text-gray-200">{{ insp.part_number }}</td>
+            <td class="py-2.5 px-4 text-gray-400 text-xs">{{ insp.lot_id or '-' }}</td>
+            <td class="py-2.5 px-4">
+                <span class="px-2 py-0.5 rounded text-xs
+                    {% if insp.status == 'open' %}bg-cyan-900/50 text-cyan-300
+                    {% elif insp.status == 'submitted' %}bg-purple-900/50 text-purple-300
+                    {% elif insp.status == 'accepted' %}bg-green-900/50 text-green-300
+                    {% else %}bg-red-900/50 text-red-300{% endif %}">
+                    {{ insp.status }}
+                </span>
+            </td>
+            <td class="py-2.5 px-4">
+                {% if insp.verdict %}
+                <span class="px-2 py-0.5 rounded text-xs
+                    {% if insp.verdict == 'accept' %}bg-green-900/50 text-green-300
+                    {% elif insp.verdict == 'reject' %}bg-red-900/50 text-red-300
+                    {% else %}bg-yellow-900/50 text-yellow-300{% endif %}">
+                    {{ insp.verdict }}
+                </span>
+                {% else %}
+                <span class="text-gray-600">-</span>
+                {% endif %}
+            </td>
+            <td class="py-2.5 px-4 text-center">
+                <span class="text-xs text-gray-400">{{ insp.measurements|length }}</span>
+            </td>
+            <td class="py-2.5 px-4 text-gray-400 text-sm">{{ insp.inspector or '-' }}</td>
+            <td class="py-2.5 px-4 text-gray-400 text-xs">
+                {{ insp.created_at.strftime('%Y-%m-%d %H:%M') }}
+            </td>
+            <td class="py-2.5 px-4">
+                {% if insp.status == 'open' %}
+                <button hx-post="/api/inspections/{{ insp.id }}/submit"
+                        hx-target="closest tr"
+                        hx-swap="outerHTML"
+                        hx-confirm="Submit this inspection for verdict?"
+                        class="text-xs text-cyan-400 hover:text-cyan-300 underline">
+                    Submit
+                </button>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="10" class="py-8 text-center text-gray-500">
+                No inspections found matching the current filters.
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<!-- Pagination -->
+{% if inspections|length >= 25 %}
+<div class="flex justify-center py-3 border-t border-mfg-border">
+    <button hx-get="/api/inspections/table?type={{ type_filter }}&status={{ status_filter }}&page={{ page + 1 }}"
+            hx-target="#inspection-results"
+            hx-swap="innerHTML"
+            class="text-xs text-cyan-400 hover:text-cyan-300 px-4 py-1.5 border border-mfg-border rounded hover:bg-gray-800 transition-colors">
+        Load More
+    </button>
+</div>
+{% endif %}

@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Compliance - SolaceManufacturing{% endblock %}
+{% block page_title %}Compliance Management{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Controls -->
+    <div class="bg-mfg-card border border-mfg-border rounded-lg p-4">
+        <div class="flex flex-wrap gap-4 items-end">
+            <!-- Standard selector -->
+            <div>
+                <label class="block text-xs text-gray-500 mb-1">Standard</label>
+                <select id="compliance-standard"
+                        class="bg-gray-800 border border-mfg-border text-gray-300 text-sm rounded px-3 py-2 focus:border-cyan-500 focus:outline-none">
+                    {% for std in standards %}
+                    <option value="{{ std }}">{{ std.upper() }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- View Checklist -->
+            <button hx-get="/api/compliance/checklist"
+                    hx-target="#compliance-content"
+                    hx-swap="innerHTML"
+                    hx-include="#compliance-standard"
+                    hx-vals='{"standard": ""}'
+                    class="bg-purple-600 hover:bg-purple-700 text-white text-sm px-4 py-2 rounded transition-colors"
+                    onclick="this.setAttribute('hx-vals', JSON.stringify({standard: document.getElementById('compliance-standard').value}))">
+                View Checklist
+            </button>
+
+            <!-- Run Gap Analysis -->
+            <button hx-get="/api/compliance/gap-analysis"
+                    hx-target="#compliance-content"
+                    hx-swap="innerHTML"
+                    hx-include="#compliance-standard"
+                    hx-vals='{"standard": ""}'
+                    class="bg-cyan-600 hover:bg-cyan-700 text-white text-sm px-4 py-2 rounded transition-colors"
+                    onclick="this.setAttribute('hx-vals', JSON.stringify({standard: document.getElementById('compliance-standard').value}))">
+                Gap Analysis
+            </button>
+        </div>
+    </div>
+
+    <!-- Audit History -->
+    <div class="bg-mfg-card border border-mfg-border rounded-lg">
+        <div class="px-5 py-4 border-b border-mfg-border">
+            <h2 class="text-sm font-semibold text-white">Audit History</h2>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="border-b border-mfg-border text-gray-500 text-xs uppercase">
+                        <th class="py-3 px-4 text-left">ID</th>
+                        <th class="py-3 px-4 text-left">Standard</th>
+                        <th class="py-3 px-4 text-left">Auditor</th>
+                        <th class="py-3 px-4 text-left">Status</th>
+                        <th class="py-3 px-4 text-center">Findings</th>
+                        <th class="py-3 px-4 text-left">Started</th>
+                        <th class="py-3 px-4 text-left">Completed</th>
+                        <th class="py-3 px-4 text-left">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for audit in audits %}
+                    <tr class="border-b border-mfg-border/50 hover:bg-gray-800/30 transition-colors">
+                        <td class="py-2.5 px-4 font-mono text-xs text-cyan-400">{{ audit.id[:8] }}</td>
+                        <td class="py-2.5 px-4">
+                            <span class="px-2 py-0.5 rounded text-xs bg-purple-900/50 text-purple-300">
+                                {{ audit.standard }}
+                            </span>
+                        </td>
+                        <td class="py-2.5 px-4 text-gray-300">{{ audit.auditor or '-' }}</td>
+                        <td class="py-2.5 px-4">
+                            <span class="px-2 py-0.5 rounded text-xs
+                                {% if audit.status == 'completed' %}bg-green-900/50 text-green-300
+                                {% else %}bg-yellow-900/50 text-yellow-300{% endif %}">
+                                {{ audit.status }}
+                            </span>
+                        </td>
+                        <td class="py-2.5 px-4 text-center text-gray-400">{{ audit.finding_count }}</td>
+                        <td class="py-2.5 px-4 text-gray-400 text-xs">{{ audit.created_at }}</td>
+                        <td class="py-2.5 px-4 text-gray-400 text-xs">{{ audit.completed_at }}</td>
+                        <td class="py-2.5 px-4">
+                            <button hx-get="/api/compliance/audit/{{ audit.id }}/progress"
+                                    hx-target="#compliance-content"
+                                    hx-swap="innerHTML"
+                                    class="text-xs text-cyan-400 hover:text-cyan-300 underline">
+                                Progress
+                            </button>
+                            <button hx-get="/api/compliance/gap-analysis?audit_id={{ audit.id }}&standard={{ audit.standard|lower }}"
+                                    hx-target="#compliance-content"
+                                    hx-swap="innerHTML"
+                                    class="text-xs text-purple-400 hover:text-purple-300 underline ml-2">
+                                Gap Analysis
+                            </button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" class="py-8 text-center text-gray-500">
+                            No audits recorded yet. Use the CLI to start an audit:
+                            <code class="text-cyan-400 text-xs">solace compliance audit start iso9001</code>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Dynamic content area (checklist, gap analysis, progress) -->
+    <div id="compliance-content"></div>
+</div>
+{% endblock %}

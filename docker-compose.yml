@@ -1,0 +1,35 @@
+services:
+  solace:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SOLACE_DATABASE_URL: postgresql://solace:solace@postgres:5432/solace_manufacturing
+      SOLACE_SENTRY__API_KEY: ${SOLACE_SENTRY_API_KEY:-}
+      SOLACE_AUTH_ENABLED: "true"
+      SOLACE_SECRET_KEY: ${SOLACE_SECRET_KEY:-change-me-in-production}
+      SOLACE_LOG_FORMAT: json
+      SOLACE_METRICS_ENABLED: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: solace
+      POSTGRES_PASSWORD: solace
+      POSTGRES_DB: solace_manufacturing
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U solace"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pgdata:

@@ -1,0 +1,522 @@
+{
+  "standard": "AS9100 Rev D",
+  "title": "Quality Management Systems - Requirements for Aviation, Space, and Defense Organizations",
+  "published": "2016-09-20",
+  "base_standard": "ISO 9001:2015",
+  "version": "Rev D (based on ISO 9001:2015)",
+  "notes": "AS9100 Rev D incorporates the full text of ISO 9001:2015 and adds aerospace-specific requirements. This file documents the aerospace additions and enhancements beyond ISO 9001:2015.",
+  "clauses": [
+    {
+      "number": "4.4.1 (AS addition)",
+      "title": "Quality Management System Processes - Aerospace Addition",
+      "description": "The organization shall address product safety in the context of QMS processes. The organization shall plan and implement actions to address product safety as related to its products and services throughout the product life cycle.",
+      "requirements": [
+        "Address product safety as related to products and services during design, manufacture, and post-delivery",
+        "Plan and implement product safety actions throughout the product life cycle",
+        "Identify product safety risks and implement mitigations",
+        "Notify customers when product safety issues are identified"
+      ],
+      "audit_questions": [
+        "How does the organization identify and manage product safety risks?",
+        "What processes are in place to address product safety throughout the product life cycle?",
+        "How are product safety issues communicated to customers and regulatory authorities?",
+        "Can you show examples of product safety risk assessments?"
+      ],
+      "evidence_examples": [
+        "Product safety risk assessment documentation",
+        "Product safety management plans",
+        "Safety-critical item lists",
+        "Customer notifications for product safety issues",
+        "Product safety review meeting records"
+      ]
+    },
+    {
+      "number": "8.1.1",
+      "title": "Operational Risk Management",
+      "description": "The organization shall plan, implement, and control a process for managing operational risks to the achievement of applicable requirements, including as appropriate to the organization and product or service: assignment of responsibilities, definition of risk criteria, identification and assessment and communication of risks, identification and implementation and communication of actions to mitigate risks that exceed the defined risk acceptance criteria, and acceptance of risks remaining after implementation of mitigating actions.",
+      "requirements": [
+        "Plan, implement, and control a process for managing operational risks",
+        "Assign responsibilities for operational risk management",
+        "Define risk acceptance criteria",
+        "Identify, assess, and communicate operational risks throughout the product life cycle",
+        "Identify, implement, and communicate actions to mitigate risks exceeding acceptance criteria",
+        "Accept residual risks remaining after implementation of mitigating actions with appropriate authority approval"
+      ],
+      "audit_questions": [
+        "Is there a formal operational risk management process?",
+        "How are risk acceptance criteria defined?",
+        "How are operational risks identified, assessed, and communicated?",
+        "How are risk mitigation actions tracked and verified?",
+        "Who has authority to accept residual risks?",
+        "Is risk management applied throughout the product life cycle?"
+      ],
+      "evidence_examples": [
+        "Operational risk management procedure",
+        "Risk registers with risk ratings and mitigation actions",
+        "Risk acceptance criteria documentation",
+        "Risk review meeting minutes",
+        "Project risk assessments",
+        "FMEA (Failure Mode and Effects Analysis) documents",
+        "Risk mitigation action tracking logs"
+      ]
+    },
+    {
+      "number": "8.1.2",
+      "title": "Configuration Management",
+      "description": "The organization shall plan, implement, and control a process for configuration management appropriate to the organization and product or service to ensure the identification and control of physical and functional attributes throughout the product life cycle.",
+      "requirements": [
+        "Plan, implement, and control a configuration management process",
+        "Establish configuration identification (configuration items, baselines, documentation)",
+        "Control configuration changes including approval authority for changes",
+        "Maintain configuration status accounting records",
+        "Perform configuration audits (functional and physical)",
+        "Ensure product configuration is documented and agreed with the customer when required"
+      ],
+      "audit_questions": [
+        "Is there a formal configuration management process?",
+        "How are configuration items and baselines identified?",
+        "How are configuration changes controlled and who has approval authority?",
+        "How is configuration status accounting maintained?",
+        "Are configuration audits performed and at what intervals?",
+        "How is the as-built configuration tracked against the as-designed configuration?"
+      ],
+      "evidence_examples": [
+        "Configuration management plan",
+        "Configuration item identification lists",
+        "Configuration baselines documentation",
+        "Configuration change requests and approvals (Engineering Change Orders/Notices)",
+        "Configuration status accounting records",
+        "Functional and physical configuration audit reports",
+        "As-built vs. as-designed reconciliation records"
+      ]
+    },
+    {
+      "number": "8.1.3",
+      "title": "Product Safety",
+      "description": "The organization shall plan, implement, and control the processes needed to assure product safety during the design, manufacture, and post-delivery of products and services.",
+      "requirements": [
+        "Assess and manage risks related to product safety",
+        "Identify safety-critical items and manage them with appropriate controls",
+        "Notify customers and relevant authorities of product safety hazards",
+        "Implement special approval processes for safety-related design changes",
+        "Ensure traceability of safety-critical components",
+        "Provide training on product safety awareness to relevant personnel"
+      ],
+      "audit_questions": [
+        "How does the organization identify safety-critical items?",
+        "What special controls are applied to safety-critical items during manufacture?",
+        "How are product safety events reported to customers and authorities?",
+        "How are safety-related design changes controlled?",
+        "What product safety training is provided to personnel?"
+      ],
+      "evidence_examples": [
+        "Safety-critical items list with classification criteria",
+        "Product safety procedures and controls",
+        "Safety incident and hazard reports",
+        "Regulatory notifications (e.g., service bulletins, airworthiness directives)",
+        "Product safety training records",
+        "Design safety review records",
+        "Safety-critical process controls (manufacturing, inspection)"
+      ]
+    },
+    {
+      "number": "8.1.4",
+      "title": "Prevention of Counterfeit Parts",
+      "description": "The organization shall plan, implement, and control processes appropriate to the organization and product or service for the prevention of the use of counterfeit or suspect counterfeit parts and their inclusion in product(s) delivered to the customer.",
+      "requirements": [
+        "Plan, implement, and control processes to prevent the use of counterfeit parts",
+        "Include awareness training in counterfeit parts prevention",
+        "Implement controls within the supply chain to prevent counterfeit parts from entering",
+        "Ensure sourcing from original or authorized manufacturers and distributors",
+        "Verify the authenticity and conformity of parts, particularly when acquired from non-authorized sources",
+        "Ensure test and inspection methods are adequate for detection of counterfeit parts",
+        "Monitor, report, and quarantine counterfeit and suspect counterfeit parts",
+        "Flowdown requirements for counterfeit parts prevention to suppliers"
+      ],
+      "audit_questions": [
+        "Is there a documented counterfeit parts prevention programme?",
+        "How are parts sourced to minimize counterfeit risk?",
+        "What methods are used to detect counterfeit parts?",
+        "How are counterfeit or suspect counterfeit parts reported and quarantined?",
+        "Is awareness training on counterfeit parts provided?",
+        "How are counterfeit prevention requirements flowed down to suppliers?",
+        "Are parts procured from authorized/approved sources?"
+      ],
+      "evidence_examples": [
+        "Counterfeit parts prevention procedure",
+        "Approved supplier list indicating authorized distributors",
+        "Counterfeit parts detection test records",
+        "Parts authentication and traceability records",
+        "Government-Industry Data Exchange Program (GIDEP) alert monitoring",
+        "Counterfeit parts awareness training records",
+        "Quarantine and reporting records for suspect parts",
+        "Source verification records for electronic components"
+      ]
+    },
+    {
+      "number": "8.2.1 (AS addition)",
+      "title": "Customer Communication - Aerospace Additions",
+      "description": "Enhanced communication requirements with customers including contract and order handling specific to aerospace.",
+      "requirements": [
+        "Communicate with customers regarding special requirements, including key characteristics",
+        "Ensure customer notification of nonconforming processes, products, or services received from external providers",
+        "Obtain customer approval for nonconforming product disposition where required",
+        "Communicate product safety data as required by regulations",
+        "Maintain awareness of customer-specific requirements"
+      ],
+      "audit_questions": [
+        "How does the organization communicate special requirements and key characteristics to customers?",
+        "How are customers notified when nonconforming product is identified?",
+        "How is customer approval obtained for use-as-is or repair dispositions?",
+        "How are customer-specific requirements identified and communicated internally?"
+      ],
+      "evidence_examples": [
+        "Customer communication logs",
+        "Nonconformance notification records to customers",
+        "Customer approval for disposition of nonconforming product",
+        "Customer-specific requirements matrices",
+        "Contract review records with special requirements identified"
+      ]
+    },
+    {
+      "number": "8.3 (AS additions)",
+      "title": "Design and Development - Aerospace Additions",
+      "description": "Enhanced design and development requirements specific to aerospace, including design for key characteristics, critical items, and special requirements.",
+      "requirements": [
+        "Identify critical items including safety items during design and development",
+        "Identify and manage key characteristics during design",
+        "Include customer and regulatory special requirements in design inputs",
+        "Consider the use of alternative materials, processes, and manufacturing methods",
+        "Include failure mode and effects analysis (FMEA) in design activities as appropriate",
+        "Consider special requirements when developing test and inspection plans",
+        "Ensure design outputs include identification of critical items and key characteristics",
+        "Design outputs shall specify inspection and test criteria for product acceptance",
+        "Verification and validation shall include testing under conditions representing actual use conditions",
+        "Product qualification and certification requirements shall be met"
+      ],
+      "audit_questions": [
+        "How are critical items and key characteristics identified during design?",
+        "Are design FMEAs performed and how are results used?",
+        "How are regulatory and customer special requirements incorporated into design?",
+        "How is design validation performed under conditions representing actual use?",
+        "How are qualification and certification requirements managed?"
+      ],
+      "evidence_examples": [
+        "Design FMEA documentation",
+        "Critical items and key characteristics lists",
+        "Qualification test plans and reports",
+        "Certification documentation",
+        "Special requirements tracking matrix",
+        "Design validation test plans and reports (environmental, durability, reliability)",
+        "Reliability analysis documentation"
+      ]
+    },
+    {
+      "number": "8.4 (AS additions)",
+      "title": "Control of External Providers - Aerospace Additions",
+      "description": "Enhanced requirements for control of externally provided processes, products, and services in aerospace including direct delivery, supplier monitoring, and flowdown of requirements.",
+      "requirements": [
+        "Define the process, responsibilities, and authority for approval status decisions including limitations and scope",
+        "Maintain a register of external providers that includes approval status and scope of approval",
+        "Periodically review external provider performance including product or service conformity, on-time delivery, customer complaints and corrective action responses",
+        "Define actions to take when providers do not meet requirements",
+        "Ensure that externally provided processes, products, and services are delivered directly to the customer only after approval by the organization",
+        "Ensure requirements, including customer requirements, are flowed down through the supply chain",
+        "Verify externally provided products and services using inspection, test, process monitoring, or other activities at the external provider's facility when required",
+        "Define and manage the risks associated with external providers",
+        "Ensure that external providers apply applicable requirements to sub-tier providers"
+      ],
+      "audit_questions": [
+        "How are external providers approved and what is the scope of approval?",
+        "Is there a register of approved external providers with their approval status?",
+        "How is external provider performance monitored and reviewed?",
+        "How are requirements (including customer and regulatory) flowed down to external providers?",
+        "How does the organization manage risks associated with external providers?",
+        "How is direct delivery from suppliers to customers controlled?",
+        "How are sub-tier supplier requirements managed?"
+      ],
+      "evidence_examples": [
+        "Approved supplier register with scope and status",
+        "Supplier performance scorecards (quality, delivery, responsiveness)",
+        "Supplier audit schedule and reports",
+        "Purchase orders showing flowdown of requirements",
+        "Source inspection records at supplier facilities",
+        "Supplier risk assessments",
+        "Sub-tier supplier management records",
+        "Supplier development action plans"
+      ]
+    },
+    {
+      "number": "8.5.1 (AS additions)",
+      "title": "Control of Production and Service Provision - Aerospace Additions",
+      "description": "Enhanced production controls specific to aerospace including control of special processes, critical items, and key characteristics.",
+      "requirements": [
+        "Implement production process controls in accordance with approved production process data including production equipment, tooling, and software programmes",
+        "Approval of production processes and special processes",
+        "Monitor and control special processes in accordance with approved specifications and standards",
+        "Use qualified special process sources (internal and external)",
+        "Identify in-process key characteristics and critical items and implement appropriate controls",
+        "Implement controls for first article inspection per documented requirements",
+        "Control production process changes and assess the effect of changes",
+        "Ensure manufacturing documentation is complete and authorized before use",
+        "Maintain accountability of all product during manufacture (track quantities of parts produced, split orders/lots, nonconforming product)",
+        "Control and validate the use of manufacturing utilities, tooling, numerical control (NC) programmes, and fixtures"
+      ],
+      "audit_questions": [
+        "How are special processes qualified and controlled?",
+        "How are critical items and key characteristics controlled during production?",
+        "How is first article inspection performed?",
+        "How is production process change managed and authorized?",
+        "How is product accountability maintained during manufacturing?",
+        "How is production tooling controlled, including NC programmes?"
+      ],
+      "evidence_examples": [
+        "Special process qualifications (Nadcap accreditation records)",
+        "Process control plans for critical operations",
+        "First article inspection reports (per AS9102)",
+        "Production process change records",
+        "Tool and fixture control logs and validation records",
+        "NC programme revision control records",
+        "Work-in-process tracking records",
+        "Manufacturing traveler or router with stamps/sign-offs"
+      ]
+    },
+    {
+      "number": "8.5.2 (AS addition)",
+      "title": "Identification and Traceability - Aerospace Addition",
+      "description": "Enhanced traceability requirements for aerospace products, including requirements to accept traceability authority as specified by customer, statutory, and regulatory requirements.",
+      "requirements": [
+        "Maintain identification of products throughout the product life cycle as required",
+        "Accept traceability requirements imposed by customer, statutory, or regulatory authority",
+        "Ensure unique identification of products when traceability is required",
+        "Control and record the unique identification of outputs",
+        "Maintain traceability of acceptance authority (media stamping)"
+      ],
+      "audit_questions": [
+        "How is product identification maintained throughout the manufacturing process?",
+        "What traceability requirements are imposed by customers and regulations?",
+        "How is unique product identification assigned and tracked?",
+        "How is acceptance authority traceability maintained (inspector stamps)?"
+      ],
+      "evidence_examples": [
+        "Serial number and lot number tracking records",
+        "Material certifications with heat/lot traceability",
+        "Inspector stamp control logs",
+        "Traceability matrix linking materials to finished products",
+        "Customer-required identification and marking standards"
+      ]
+    },
+    {
+      "number": "8.5.4 (AS addition)",
+      "title": "Preservation - Aerospace Additions",
+      "description": "Enhanced preservation requirements including controls for handling, packaging, and shelf-life management of aerospace products.",
+      "requirements": [
+        "Include provisions for handling, packaging, and marking during internal processing and delivery",
+        "Control contamination, foreign object debris/damage (FOD) prevention",
+        "Manage shelf-life limited and hazardous materials",
+        "Provide special handling for sensitive products as required",
+        "Ensure packaging and preservation meet customer and regulatory specifications"
+      ],
+      "audit_questions": [
+        "How does the organization control FOD (Foreign Object Debris/Damage)?",
+        "How are shelf-life limited items tracked and managed?",
+        "How are hazardous materials controlled during production?",
+        "How are packaging and marking requirements managed for shipment?",
+        "How are sensitive products handled and protected?"
+      ],
+      "evidence_examples": [
+        "FOD prevention programme documentation",
+        "FOD inspection records and clean-as-you-go procedures",
+        "Shelf-life tracking system and expiration monitoring",
+        "Hazardous materials handling and storage procedures",
+        "Packaging specifications and verification records",
+        "Special handling instructions for sensitive components",
+        "Environmental control records for storage areas"
+      ]
+    },
+    {
+      "number": "8.5.5 (AS addition)",
+      "title": "Post-Delivery Activities - Aerospace Additions",
+      "description": "Enhanced post-delivery requirements including collection and analysis of in-service data and reporting of issues to regulatory authorities.",
+      "requirements": [
+        "Collect, investigate, and analyze in-service data including service bulletins, customer feedback, and reliability data",
+        "Report in-service issues to customer, regulatory authorities, and the organization when required",
+        "Communicate investigation findings and actions taken",
+        "Manage continued airworthiness activities as applicable",
+        "Support customers with technical publications, maintenance data, and repair instructions"
+      ],
+      "audit_questions": [
+        "How is in-service data collected and analyzed?",
+        "How are in-service failures and issues reported to customers and authorities?",
+        "How does the organization support continued airworthiness?",
+        "How are service bulletins and technical publications managed?"
+      ],
+      "evidence_examples": [
+        "In-service data collection and analysis records",
+        "Service difficulty reports (SDRs) or malfunction reports",
+        "Service bulletins and airworthiness directives response records",
+        "Customer feedback and warranty claim records",
+        "Reliability tracking and analysis reports",
+        "Continued airworthiness programme documentation"
+      ]
+    },
+    {
+      "number": "8.5.6 (AS addition)",
+      "title": "Control of Changes - Aerospace Additions",
+      "description": "Enhanced change control specific to aerospace to ensure configuration control during production changes.",
+      "requirements": [
+        "Obtain customer and/or regulatory authority approval of production changes when required by contract or regulation",
+        "Control changes to production methods and processes that affect product conformity",
+        "Document changes and perform required re-verification and re-validation activities",
+        "Assess the impact of changes on parts already delivered",
+        "Flowdown change requirements to sub-tier suppliers as applicable"
+      ],
+      "audit_questions": [
+        "How are production changes requiring customer or regulatory approval identified?",
+        "How are approved production changes implemented and verified?",
+        "How is the impact on already-delivered products assessed?",
+        "How are change requirements communicated to sub-tier suppliers?"
+      ],
+      "evidence_examples": [
+        "Customer and regulatory authority change approval records",
+        "Production change notification records",
+        "Re-verification and re-validation records after changes",
+        "Impact assessment documentation for in-service product",
+        "Change implementation tracking records"
+      ]
+    },
+    {
+      "number": "8.6 (AS addition)",
+      "title": "Release of Products and Services - Aerospace Additions",
+      "description": "Enhanced requirements for product release in aerospace including acceptance authority accountability.",
+      "requirements": [
+        "Ensure planned arrangements for verification of product conformity encompass all required inspections and tests including customer and regulatory authority requirements",
+        "Maintain documented information providing release authorization traceable to acceptance authority personnel",
+        "Ensure authorized release documentation (Certificate of Conformity, Authorized Release Certificate - EASA Form 1, FAA 8130) complies with customer and regulatory requirements"
+      ],
+      "audit_questions": [
+        "How does the organization ensure all required inspections and tests are completed before release?",
+        "How is release authorization traceable to acceptance authority?",
+        "What authorized release documentation is issued and how does it comply with regulations?",
+        "How are inspection stamps and sign-offs controlled?"
+      ],
+      "evidence_examples": [
+        "Certificate of Conformity (CoC)",
+        "Authorized Release Certificates (EASA Form 1, FAA 8130-3)",
+        "Final inspection and test records with inspector identification",
+        "Acceptance authority delegation records",
+        "Release documentation review checklist"
+      ]
+    },
+    {
+      "number": "8.7 (AS addition)",
+      "title": "Control of Nonconforming Outputs - Aerospace Additions",
+      "description": "Enhanced nonconformance management for aerospace including mandatory customer notification, use-as-is and repair dispositions requiring customer concurrence, and scrap controls.",
+      "requirements": [
+        "Obtain customer concurrence for use-as-is or repair dispositions",
+        "Ensure dispositioned product (use-as-is, repair) meets specified requirements",
+        "Clearly identify scrapped product and control it to prevent re-entry into the supply chain",
+        "Notify the customer of nonconforming product that has been delivered",
+        "Obtain customer and/or regulatory authority disposition approval for nonconformances in customer-designated critical areas",
+        "Maintain records of all nonconformances and dispositions including concessions"
+      ],
+      "audit_questions": [
+        "How is customer concurrence obtained for use-as-is and repair dispositions?",
+        "How is scrapped product controlled and prevented from re-entering the supply chain?",
+        "How are customers notified of nonconforming product that has been delivered?",
+        "How are nonconformances in customer-designated critical areas handled?",
+        "How are Material Review Board (MRB) activities conducted?"
+      ],
+      "evidence_examples": [
+        "Nonconformance reports with customer concurrence records",
+        "Material Review Board (MRB) meeting minutes and dispositions",
+        "Customer deviation and waiver request/approval records",
+        "Scrap destruction and mutilation records",
+        "Customer notification records for shipped nonconforming product",
+        "Concession log with tracking of open and closed concessions"
+      ]
+    },
+    {
+      "number": "9.1.1 (AS addition)",
+      "title": "Monitoring, Measurement, Analysis and Evaluation - Aerospace Additions",
+      "description": "Enhanced monitoring and measurement requirements including performance of applicable statutory and regulatory requirements, product conformity and on-time delivery.",
+      "requirements": [
+        "Monitor, measure, analyze, and evaluate conformity of products and services",
+        "Track on-time delivery performance",
+        "Monitor achievement of applicable statutory and regulatory requirements",
+        "Include performance data analysis to identify risk of nonconformance during operations",
+        "Report performance data to customers when required by contract"
+      ],
+      "audit_questions": [
+        "How does the organization monitor and measure product conformity?",
+        "How is on-time delivery performance tracked and reported?",
+        "How are statutory and regulatory compliance requirements monitored?",
+        "How is operational performance data analyzed for risk identification?",
+        "What performance data is reported to customers?"
+      ],
+      "evidence_examples": [
+        "Product conformity metrics and trends",
+        "On-time delivery performance reports",
+        "Regulatory compliance monitoring records",
+        "Customer-reported performance metrics",
+        "Operational risk analysis from performance data"
+      ]
+    },
+    {
+      "number": "9.3 (AS addition)",
+      "title": "Management Review - Aerospace Additions",
+      "description": "Enhanced management review inputs for aerospace including on-time delivery performance, customer and statutory/regulatory notifications, and audit findings.",
+      "requirements": [
+        "Include on-time delivery performance in management review inputs",
+        "Include findings from audit activities (internal, customer, third-party, regulatory)",
+        "Include customer satisfaction issues including customer scorecards and notifications",
+        "Include product safety and conformity data",
+        "Include effectiveness of risk management actions",
+        "Include results of process performance analysis",
+        "Include status of actions from previous management reviews regarding known or suspected nonconforming products shipped to customers"
+      ],
+      "audit_questions": [
+        "Are aerospace-specific inputs included in management review?",
+        "How is on-time delivery performance reviewed by top management?",
+        "Are customer scorecards and audit findings reviewed?",
+        "Is product safety and conformity data reviewed by top management?",
+        "Are risk management effectiveness results reviewed?"
+      ],
+      "evidence_examples": [
+        "Management review minutes showing aerospace-specific inputs",
+        "On-time delivery trend data presented to management",
+        "Customer scorecard summaries",
+        "Product safety review data",
+        "Audit finding summaries (all audit types)",
+        "Risk management effectiveness review data"
+      ]
+    },
+    {
+      "number": "10.2 (AS addition)",
+      "title": "Nonconformity and Corrective Action - Aerospace Additions",
+      "description": "Enhanced corrective action requirements including timely and effective corrective actions, flowdown to suppliers, and assessment of impact on other products.",
+      "requirements": [
+        "Implement timely and effective corrective action in response to nonconformities",
+        "Flow down corrective action requirements to external providers when they are responsible for the nonconformity",
+        "Consider specific actions when a timely and effective corrective action is not achieved, including notifying relevant interested parties (customer, regulatory authority)",
+        "Assess the impact of the nonconformity on other products or processes (similar products, other lots, locations)",
+        "Include analysis of nonconformity data and trends as input to corrective actions"
+      ],
+      "audit_questions": [
+        "How does the organization ensure corrective actions are timely and effective?",
+        "How are corrective action requirements flowed down to suppliers?",
+        "What escalation process exists when corrective actions are not achieved?",
+        "How is the impact of a nonconformity assessed across other products and processes?",
+        "How is nonconformity trend data used to drive corrective actions?"
+      ],
+      "evidence_examples": [
+        "Corrective action records with timeliness tracking",
+        "Supplier corrective action requests (SCARs)",
+        "Escalation records for unresolved corrective actions",
+        "Impact assessment documentation for nonconformities",
+        "Nonconformity trend analysis reports",
+        "Customer notification records when corrective actions cannot be achieved timely"
+      ]
+    }
+  ]
+}

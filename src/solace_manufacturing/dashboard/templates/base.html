@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SolaceManufacturing{% endblock %}</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'mfg-dark': '#0f1117',
+                        'mfg-sidebar': '#161822',
+                        'mfg-card': '#1e2030',
+                        'mfg-border': '#2e3148',
+                        'mfg-accent': '#06b6d4',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        /* HTMX loading indicator */
+        .htmx-indicator {
+            display: none;
+        }
+        .htmx-request .htmx-indicator {
+            display: inline-block;
+        }
+        .htmx-request.htmx-indicator {
+            display: inline-block;
+        }
+        /* Smooth transitions for HTMX swaps */
+        .htmx-settling {
+            opacity: 0.8;
+        }
+        .htmx-swapping {
+            opacity: 0.5;
+            transition: opacity 0.15s ease-out;
+        }
+        /* Scrollbar styling */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #1e2030; }
+        ::-webkit-scrollbar-thumb { background: #4a5568; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #718096; }
+        /* Active nav link */
+        .nav-active {
+            background-color: rgba(6, 182, 212, 0.15);
+            border-left-color: #06b6d4;
+            color: #06b6d4;
+        }
+    </style>
+
+    {% block head_extra %}{% endblock %}
+</head>
+<body class="h-full bg-mfg-dark text-gray-300 dark">
+    <div class="flex h-full">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-mfg-sidebar border-r border-mfg-border flex flex-col flex-shrink-0">
+            <!-- Logo / Brand -->
+            <div class="p-4 border-b border-mfg-border">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-cyan-500 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-white">Solace</div>
+                        <div class="text-xs text-gray-500">Manufacturing QMS</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 py-4 overflow-y-auto">
+                <div class="px-3 mb-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">Main</div>
+
+                <a href="/"
+                   class="flex items-center px-4 py-2.5 text-sm border-l-2 border-transparent hover:bg-gray-800/50 hover:text-white transition-colors
+                          {% if request.url.path == '/' %}nav-active{% endif %}">
+                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    Dashboard
+                </a>
+
+                <div class="px-3 mt-5 mb-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">Quality</div>
+
+                <a href="/inspections"
+                   class="flex items-center px-4 py-2.5 text-sm border-l-2 border-transparent hover:bg-gray-800/50 hover:text-white transition-colors
+                          {% if '/inspections' in request.url.path %}nav-active{% endif %}">
+                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                    </svg>
+                    Inspections
+                </a>
+
+                <a href="/spc"
+                   class="flex items-center px-4 py-2.5 text-sm border-l-2 border-transparent hover:bg-gray-800/50 hover:text-white transition-colors
+                          {% if '/spc' in request.url.path %}nav-active{% endif %}">
+                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>
+                    </svg>
+                    SPC Charts
+                </a>
+
+                <div class="px-3 mt-5 mb-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">Supply Chain</div>
+
+                <a href="/suppliers"
+                   class="flex items-center px-4 py-2.5 text-sm border-l-2 border-transparent hover:bg-gray-800/50 hover:text-white transition-colors
+                          {% if '/suppliers' in request.url.path %}nav-active{% endif %}">
+                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                    </svg>
+                    Suppliers
+                </a>
+
+                <div class="px-3 mt-5 mb-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">Compliance</div>
+
+                <a href="/compliance"
+                   class="flex items-center px-4 py-2.5 text-sm border-l-2 border-transparent hover:bg-gray-800/50 hover:text-white transition-colors
+                          {% if '/compliance' in request.url.path %}nav-active{% endif %}">
+                    <svg class="w-4 h-4 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                    Compliance
+                </a>
+            </nav>
+
+            <!-- Footer -->
+            <div class="p-4 border-t border-mfg-border">
+                <div class="text-xs text-gray-500">
+                    SolaceManufacturing v0.1.0
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="flex-1 overflow-y-auto">
+            <!-- Top bar -->
+            <header class="sticky top-0 z-10 bg-mfg-dark/95 backdrop-blur border-b border-mfg-border px-6 py-3">
+                <div class="flex items-center justify-between">
+                    <h1 class="text-lg font-semibold text-white">
+                        {% block page_title %}Dashboard{% endblock %}
+                    </h1>
+                    <div class="flex items-center space-x-4">
+                        <span class="htmx-indicator">
+                            <svg class="animate-spin h-4 w-4 text-cyan-400" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                            </svg>
+                        </span>
+                        <a href="/health" target="_blank"
+                           class="text-xs text-gray-500 hover:text-gray-300 transition-colors">
+                            System Health
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page content -->
+            <div class="p-6">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+</body>
+</html>

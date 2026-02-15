@@ -1,0 +1,55 @@
+<!-- HTMX partial: Supplier list table -->
+<!-- Loaded via: GET /api/suppliers/list?status=... -->
+
+<table class="w-full text-sm">
+    <thead>
+        <tr class="border-b border-mfg-border text-gray-500 text-xs uppercase">
+            <th class="py-3 px-4 text-left">Code</th>
+            <th class="py-3 px-4 text-left">Name</th>
+            <th class="py-3 px-4 text-left">Category</th>
+            <th class="py-3 px-4 text-left">Contact</th>
+            <th class="py-3 px-4 text-left">Status</th>
+            <th class="py-3 px-4 text-left">Since</th>
+            <th class="py-3 px-4 text-left">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in suppliers %}
+        <tr class="border-b border-mfg-border/50 hover:bg-gray-800/30 transition-colors">
+            <td class="py-2.5 px-4 font-mono text-cyan-400 text-xs">{{ s.code }}</td>
+            <td class="py-2.5 px-4 font-medium text-gray-200">{{ s.name }}</td>
+            <td class="py-2.5 px-4 text-gray-400">{{ s.category or '-' }}</td>
+            <td class="py-2.5 px-4">
+                <div class="text-gray-300 text-xs">{{ s.contact_name or '-' }}</div>
+                {% if s.contact_email %}
+                <div class="text-gray-500 text-xs">{{ s.contact_email }}</div>
+                {% endif %}
+            </td>
+            <td class="py-2.5 px-4">
+                <span class="px-2 py-0.5 rounded text-xs
+                    {% if s.status == 'active' %}bg-green-900/50 text-green-300
+                    {% elif s.status == 'probation' %}bg-yellow-900/50 text-yellow-300
+                    {% elif s.status == 'suspended' %}bg-orange-900/50 text-orange-300
+                    {% else %}bg-red-900/50 text-red-300{% endif %}">
+                    {{ s.status }}
+                </span>
+            </td>
+            <td class="py-2.5 px-4 text-gray-400 text-xs">
+                {{ s.created_at.strftime('%Y-%m-%d') }}
+            </td>
+            <td class="py-2.5 px-4">
+                <a href="/suppliers/{{ s.id }}"
+                   class="text-xs text-cyan-400 hover:text-cyan-300 underline">
+                    Details
+                </a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="7" class="py-8 text-center text-gray-500">
+                No suppliers found matching the current filter.
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

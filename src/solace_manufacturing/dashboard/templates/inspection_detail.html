@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}Inspection {{ inspection.id[:8] }} - SolaceManufacturing{% endblock %}
+{% block page_title %}Inspection Detail{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Back link -->
+    <a href="/inspections" class="text-sm text-cyan-400 hover:text-cyan-300 transition-colors">
+        &larr; Back to Inspections
+    </a>
+
+    <!-- Inspection header -->
+    <div class="bg-mfg-card border border-mfg-border rounded-lg p-6">
+        <div class="flex items-start justify-between">
+            <div>
+                <h2 class="text-xl font-bold text-white">{{ inspection.part_number }}</h2>
+                <p class="text-sm text-gray-400 font-mono mt-1">ID: {{ inspection.id }}</p>
+            </div>
+            <div class="flex items-center space-x-3">
+                <span class="px-3 py-1 rounded text-sm
+                    {% if inspection.status == 'open' %}bg-cyan-900/50 text-cyan-300
+                    {% elif inspection.status == 'submitted' %}bg-purple-900/50 text-purple-300
+                    {% elif inspection.status == 'accepted' %}bg-green-900/50 text-green-300
+                    {% else %}bg-red-900/50 text-red-300{% endif %}">
+                    {{ inspection.status }}
+                </span>
+                {% if inspection.verdict %}
+                <span class="px-3 py-1 rounded text-sm font-bold
+                    {% if inspection.verdict == 'accept' %}bg-green-900/50 text-green-300
+                    {% elif inspection.verdict == 'reject' %}bg-red-900/50 text-red-300
+                    {% else %}bg-yellow-900/50 text-yellow-300{% endif %}">
+                    {{ inspection.verdict|upper }}
+                </span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4 text-sm">
+            <div>
+                <span class="text-gray-500">Type</span>
+                <p class="text-gray-200">{{ inspection.type }}</p>
+            </div>
+            <div>
+                <span class="text-gray-500">Lot ID</span>
+                <p class="text-gray-200">{{ inspection.lot_id or '-' }}</p>
+            </div>
+            <div>
+                <span class="text-gray-500">Inspector</span>
+                <p class="text-gray-200">{{ inspection.inspector or '-' }}</p>
+            </div>
+            <div>
+                <span class="text-gray-500">Created</span>
+                <p class="text-gray-200">{{ inspection.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+            </div>
+        </div>
+
+        {% if inspection.notes %}
+        <div class="mt-4">
+            <span class="text-gray-500 text-sm">Notes</span>
+            <p class="text-gray-300 text-sm mt-1">{{ inspection.notes }}</p>
+        </div>
+        {% endif %}
+
+        <!-- Submit button -->
+        {% if inspection.status == 'open' %}
+        <div class="mt-4" id="submit-area">
+            <button hx-post="/api/inspections/{{ inspection.id }}/submit"
+                    hx-target="#submit-area"
+                    hx-swap="innerHTML"
+                    class="bg-cyan-600 hover:bg-cyan-700 text-white text-sm px-6 py-2 rounded transition-colors">
+                Submit for Verdict
+            </button>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Measurements table -->
+    <div class="bg-mfg-card border border-mfg-border rounded-lg">
+        <div class="px-5 py-4 border-b border-mfg-border">
+            <h3 class="text-sm font-semibold text-white">
+                Measurements ({{ inspection.measurements|length }})
+            </h3>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="border-b border-mfg-border text-gray-500 text-xs uppercase">
+                        <th class="py-3 px-4 text-left">Characteristic</th>
+                        <th class="py-3 px-4 text-right">Nominal</th>
+                        <th class="py-3 px-4 text-right">Tol Lower</th>
+                        <th class="py-3 px-4 text-right">Tol Upper</th>
+                        <th class="py-3 px-4 text-right">Actual</th>
+                        <th class="py-3 px-4 text-center">Unit</th>
+                        <th class="py-3 px-4 text-center">In Spec</th>
+                        <th class="py-3 px-4 text-right">Deviation</th>
+                        <th class="py-3 px-4 text-right">Dev %</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in inspection.measurements %}
+                    <tr class="border-b border-mfg-border/50 hover:bg-gray-800/30
+                               {% if not m.in_spec %}bg-red-900/10{% endif %}">
+                        <td class="py-2.5 px-4 font-medium text-gray-200">{{ m.characteristic }}</td>
+                        <td class="py-2.5 px-4 text-right font-mono text-gray-300">{{ "%.4f"|format(m.nominal) }}</td>
+                        <td class="py-2.5 px-4 text-right font-mono text-gray-400">{{ "%.4f"|format(m.tolerance_lower) }}</td>
+                        <td class="py-2.5 px-4 text-right font-mono text-gray-400">{{ "%.4f"|format(m.tolerance_upper) }}</td>
+                        <td class="py-2.5 px-4 text-right font-mono font-bold
+                            {% if m.in_spec %}text-green-400{% else %}text-red-400{% endif %}">
+                            {{ "%.4f"|format(m.actual) }}
+                        </td>
+                        <td class="py-2.5 px-4 text-center text-gray-500">{{ m.unit }}</td>
+                        <td class="py-2.5 px-4 text-center">
+                            {% if m.in_spec %}
+                            <span class="text-green-400">PASS</span>
+                            {% else %}
+                            <span class="text-red-400 font-bold">FAIL</span>
+                            {% endif %}
+                        </td>
+                        <td class="py-2.5 px-4 text-right font-mono text-gray-400">
+                            {{ "%+.4f"|format(m.deviation) }}
+                        </td>
+                        <td class="py-2.5 px-4 text-right font-mono
+                            {% if m.deviation_pct > 80 %}text-red-400
+                            {% elif m.deviation_pct > 50 %}text-yellow-400
+                            {% else %}text-gray-400{% endif %}">
+                            {{ "%.1f"|format(m.deviation_pct) }}%
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="9" class="py-8 text-center text-gray-500">
+                            No measurements recorded for this inspection.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

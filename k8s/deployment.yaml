@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: solace-manufacturing
+  labels:
+    app: solace-manufacturing
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: solace-manufacturing
+  template:
+    metadata:
+      labels:
+        app: solace-manufacturing
+    spec:
+      containers:
+        - name: solace
+          image: solace-manufacturing:latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: solace-config
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"

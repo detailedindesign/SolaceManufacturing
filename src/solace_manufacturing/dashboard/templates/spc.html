@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}SPC Charts - SolaceManufacturing{% endblock %}
+{% block page_title %}Statistical Process Control{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Controls -->
+    <div class="bg-mfg-card border border-mfg-border rounded-lg p-4">
+        <div class="flex flex-wrap gap-4 items-end">
+            <!-- Dataset selector -->
+            <div class="flex-1 min-w-[200px]">
+                <label class="block text-xs text-gray-500 mb-1">Dataset</label>
+                <select id="spc-dataset-select"
+                        hx-get="/api/spc/chart"
+                        hx-target="#spc-chart-area"
+                        hx-swap="innerHTML"
+                        hx-include="#spc-chart-type, #spc-rules"
+                        name="dataset_id"
+                        class="w-full bg-gray-800 border border-mfg-border text-gray-300 text-sm rounded px-3 py-2 focus:border-cyan-500 focus:outline-none">
+                    <option value="">Demo Dataset</option>
+                    {% for ds in datasets %}
+                    <option value="{{ ds.id }}">
+                        {{ ds.name }} ({{ ds.part_number }} / {{ ds.characteristic }}) - {{ ds.datapoint_count }} pts
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Chart type -->
+            <div>
+                <label class="block text-xs text-gray-500 mb-1">Chart Type</label>
+                <select id="spc-chart-type"
+                        name="chart_type"
+                        hx-get="/api/spc/chart"
+                        hx-target="#spc-chart-area"
+                        hx-swap="innerHTML"
+                        hx-include="#spc-dataset-select, #spc-rules"
+                        class="bg-gray-800 border border-mfg-border text-gray-300 text-sm rounded px-3 py-2 focus:border-cyan-500 focus:outline-none">
+                    <option value="imr">IMR (Individuals)</option>
+                    <option value="xbar_r">X-bar/R (Subgroups)</option>
+                </select>
+            </div>
+
+            <!-- Rules -->
+            <div>
+                <label class="block text-xs text-gray-500 mb-1">Rule Set</label>
+                <select id="spc-rules"
+                        name="rules"
+                        hx-get="/api/spc/chart"
+                        hx-target="#spc-chart-area"
+                        hx-swap="innerHTML"
+                        hx-include="#spc-dataset-select, #spc-chart-type"
+                        class="bg-gray-800 border border-mfg-border text-gray-300 text-sm rounded px-3 py-2 focus:border-cyan-500 focus:outline-none">
+                    <option value="western_electric">Western Electric</option>
+                    <option value="nelson">Nelson</option>
+                </select>
+            </div>
+
+            <!-- Refresh -->
+            <button hx-get="/api/spc/chart"
+                    hx-target="#spc-chart-area"
+                    hx-swap="innerHTML"
+                    hx-include="#spc-dataset-select, #spc-chart-type, #spc-rules"
+                    class="bg-cyan-600 hover:bg-cyan-700 text-white text-sm px-4 py-2 rounded transition-colors">
+                Refresh
+            </button>
+        </div>
+    </div>
+
+    <!-- Add data point form (for existing datasets) -->
+    <div class="bg-mfg-card border border-mfg-border rounded-lg p-4">
+        <h3 class="text-sm font-semibold text-gray-300 mb-3">Add Data Point</h3>
+        <form hx-post="/api/spc/add-point"
+              hx-target="#add-point-result"
+              hx-swap="innerHTML"
+              class="flex flex-wrap gap-3 items-end">
+            <div class="flex-1 min-w-[200px]">
+                <label class="block text-xs text-gray-500 mb-1">Dataset ID</label>
+                <input type="text" name="dataset_id" placeholder="Enter dataset ID"
+                       class="w-full bg-gray-800 border border-mfg-border text-gray-300 text-sm rounded px-3 py-2 placeholder-gray-600 focus:border-cyan-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-xs text-gray-500 mb-1">Value</label>
+                <input type="number" name="value" step="any" placeholder="25.00" required
+                       class="bg-gray-800 border border-mfg-border text-gray-300 text-sm rounded px-3 py-2 placeholder-gray-600 focus:border-cyan-500 focus:outline-none w-32">
+            </div>
+            <button type="submit"
+                    class="bg-green-600 hover:bg-green-700 text-white text-sm px-4 py-2 rounded transition-colors">
+                Add Point
+            </button>
+        </form>
+        <div id="add-point-result" class="mt-2"></div>
+    </div>
+
+    <!-- Chart display area -->
+    <div class="bg-mfg-card border border-mfg-border rounded-lg p-4">
+        <div id="spc-chart-area"
+             hx-get="/api/spc/chart?chart_type=imr&rules=western_electric"
+             hx-trigger="load, spc-data-updated from:body"
+             hx-swap="innerHTML">
+            <div class="text-center py-12 text-gray-500">
+                <svg class="animate-spin h-6 w-6 text-cyan-400 mx-auto mb-3" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                </svg>
+                Loading chart...
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

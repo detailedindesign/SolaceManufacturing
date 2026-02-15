@@ -1,0 +1,231 @@
+<!-- HTMX partial: SPC chart display -->
+<!-- Loaded via: GET /api/spc/chart?dataset_id=...&chart_type=...&rules=... -->
+
+<div class="space-y-4">
+    <!-- Chart header -->
+    <div class="flex items-center justify-between">
+        <div>
+            <h3 class="text-lg font-semibold text-white">{{ dataset_name }}</h3>
+            <p class="text-xs text-gray-400">
+                {{ part_number }} &mdash; {{ characteristic }}
+                &mdash; {{ chart_type.upper().replace('_', '-') }} Chart
+            </p>
+        </div>
+        {% if chart_data %}
+        <div class="flex items-center space-x-4 text-xs">
+            <div class="text-center">
+                <div class="text-gray-400">UCL</div>
+                <div class="text-red-400 font-mono font-bold">
+                    {{ "%.4f"|format(chart_data.control_limits.ucl) }}
+                </div>
+            </div>
+            <div class="text-center">
+                <div class="text-gray-400">CL</div>
+                <div class="text-green-400 font-mono font-bold">
+                    {{ "%.4f"|format(chart_data.control_limits.cl) }}
+                </div>
+            </div>
+            <div class="text-center">
+                <div class="text-gray-400">LCL</div>
+                <div class="text-blue-400 font-mono font-bold">
+                    {{ "%.4f"|format(chart_data.control_limits.lcl) }}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if chart_data %}
+    <!-- SVG Control Chart -->
+    <div class="bg-gray-900 rounded-lg p-4 border border-mfg-border">
+        {% set limits = chart_data.control_limits %}
+        {% if chart_data.chart_type == 'IMR' %}
+            {% set points = chart_data.individuals %}
+        {% elif chart_data.chart_type == 'XBarR' %}
+            {% set points = chart_data.subgroup_means %}
+        {% else %}
+            {% set points = [] %}
+        {% endif %}
+
+        {% if points %}
+        {% set n_points = points|length %}
+        {% set svg_w = 800 %}
+        {% set svg_h = 300 %}
+        {% set pad_l = 60 %}
+        {% set pad_r = 20 %}
+        {% set pad_t = 20 %}
+        {% set pad_b = 30 %}
+        {% set plot_w = svg_w - pad_l - pad_r %}
+        {% set plot_h = svg_h - pad_t - pad_b %}
+
+        {# Compute data range including control limits #}
+        {% set all_vals = points + [limits.ucl, limits.lcl] %}
+        {% set data_min = all_vals|min %}
+        {% set data_max = all_vals|max %}
+        {% set data_range = data_max - data_min if data_max != data_min else 1.0 %}
+        {% set margin = data_range * 0.1 %}
+        {% set y_min = data_min - margin %}
+        {% set y_max = data_max + margin %}
+        {% set y_range = y_max - y_min %}
+
+        <svg viewBox="0 0 {{ svg_w }} {{ svg_h }}" class="w-full" xmlns="http://www.w3.org/2000/svg">
+            <!-- Background grid -->
+            {% for i in range(5) %}
+            {% set gy = pad_t + (i * plot_h / 4) %}
+            <line x1="{{ pad_l }}" y1="{{ gy }}" x2="{{ svg_w - pad_r }}" y2="{{ gy }}"
+                  stroke="#2d3748" stroke-width="0.5" stroke-dasharray="4,4"/>
+            {% set y_val = y_max - (i * y_range / 4) %}
+            <text x="{{ pad_l - 8 }}" y="{{ gy + 4 }}" fill="#718096" font-size="10"
+                  text-anchor="end" font-family="monospace">{{ "%.3f"|format(y_val) }}</text>
+            {% endfor %}
+
+            <!-- UCL line -->
+            {% set ucl_y = pad_t + ((y_max - limits.ucl) / y_range * plot_h) %}
+            <line x1="{{ pad_l }}" y1="{{ ucl_y }}" x2="{{ svg_w - pad_r }}" y2="{{ ucl_y }}"
+                  stroke="#f56565" stroke-width="1.5" stroke-dasharray="6,3"/>
+            <text x="{{ svg_w - pad_r + 4 }}" y="{{ ucl_y + 3 }}" fill="#f56565"
+                  font-size="9" font-family="monospace">UCL</text>
+
+            <!-- CL line -->
+            {% set cl_y = pad_t + ((y_max - limits.cl) / y_range * plot_h) %}
+            <line x1="{{ pad_l }}" y1="{{ cl_y }}" x2="{{ svg_w - pad_r }}" y2="{{ cl_y }}"
+                  stroke="#48bb78" stroke-width="1.5"/>
+            <text x="{{ svg_w - pad_r + 4 }}" y="{{ cl_y + 3 }}" fill="#48bb78"
+                  font-size="9" font-family="monospace">CL</text>
+
+            <!-- LCL line -->
+            {% set lcl_y = pad_t + ((y_max - limits.lcl) / y_range * plot_h) %}
+            <line x1="{{ pad_l }}" y1="{{ lcl_y }}" x2="{{ svg_w - pad_r }}" y2="{{ lcl_y }}"
+                  stroke="#4299e1" stroke-width="1.5" stroke-dasharray="6,3"/>
+            <text x="{{ svg_w - pad_r + 4 }}" y="{{ lcl_y + 3 }}" fill="#4299e1"
+                  font-size="9" font-family="monospace">LCL</text>
+
+            <!-- Data line -->
+            <polyline fill="none" stroke="#06b6d4" stroke-width="1.5"
+                      points="{% for val in points %}{% set x = pad_l + (loop.index0 * plot_w / (n_points - 1 if n_points > 1 else 1)) %}{% set y = pad_t + ((y_max - val) / y_range * plot_h) %}{{ x }},{{ y }} {% endfor %}"/>
+
+            <!-- Data points -->
+            {% for val in points %}
+            {% set x = pad_l + (loop.index0 * plot_w / (n_points - 1 if n_points > 1 else 1)) %}
+            {% set y = pad_t + ((y_max - val) / y_range * plot_h) %}
+            {% set is_ooc = val > limits.ucl or val < limits.lcl %}
+            <circle cx="{{ x }}" cy="{{ y }}" r="{{ 4 if is_ooc else 3 }}"
+                    fill="{{ '#f56565' if is_ooc else '#06b6d4' }}"
+                    stroke="{{ '#fed7d7' if is_ooc else '#0e7490' }}" stroke-width="1">
+                <title>Point {{ loop.index }}: {{ "%.4f"|format(val) }}{% if is_ooc %} (OUT OF CONTROL){% endif %}</title>
+            </circle>
+            {% endfor %}
+
+            <!-- X-axis labels (sample numbers) -->
+            {% for i in range(n_points) %}
+            {% if i % (n_points // 10 + 1) == 0 or i == n_points - 1 %}
+            {% set x = pad_l + (i * plot_w / (n_points - 1 if n_points > 1 else 1)) %}
+            <text x="{{ x }}" y="{{ svg_h - 5 }}" fill="#718096" font-size="9"
+                  text-anchor="middle" font-family="monospace">{{ i + 1 }}</text>
+            {% endif %}
+            {% endfor %}
+        </svg>
+        </div>
+
+        <!-- Range / Moving Range chart (if available) -->
+        {% if limits.ucl_r is not none %}
+        <div class="bg-gray-900 rounded-lg p-4 border border-mfg-border">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-sm text-gray-400">
+                    {% if chart_data.chart_type == 'IMR' %}Moving Range{% else %}Range{% endif %} Chart
+                </span>
+                <div class="flex items-center space-x-3 text-xs">
+                    <span class="text-red-400 font-mono">UCL: {{ "%.4f"|format(limits.ucl_r) }}</span>
+                    <span class="text-green-400 font-mono">CL: {{ "%.4f"|format(limits.cl_r) }}</span>
+                    <span class="text-blue-400 font-mono">LCL: {{ "%.4f"|format(limits.lcl_r) }}</span>
+                </div>
+            </div>
+
+            {% if chart_data.chart_type == 'IMR' %}
+                {% set r_points = chart_data.moving_ranges %}
+            {% elif chart_data.chart_type == 'XBarR' %}
+                {% set r_points = chart_data.subgroup_ranges %}
+            {% else %}
+                {% set r_points = [] %}
+            {% endif %}
+
+            {% if r_points %}
+            {% set n_r = r_points|length %}
+            {% set r_all = r_points + [limits.ucl_r, limits.lcl_r] %}
+            {% set r_min = r_all|min %}
+            {% set r_max = r_all|max %}
+            {% set r_range = r_max - r_min if r_max != r_min else 1.0 %}
+            {% set r_margin = r_range * 0.1 %}
+            {% set ry_min = r_min - r_margin %}
+            {% set ry_max = r_max + r_margin %}
+            {% set ry_range = ry_max - ry_min %}
+
+            <svg viewBox="0 0 {{ svg_w }} 200" class="w-full" xmlns="http://www.w3.org/2000/svg">
+                {% set rh = 150 %}
+                <!-- UCL -->
+                {% set rucl_y = 20 + ((ry_max - limits.ucl_r) / ry_range * rh) %}
+                <line x1="{{ pad_l }}" y1="{{ rucl_y }}" x2="{{ svg_w - pad_r }}" y2="{{ rucl_y }}"
+                      stroke="#f56565" stroke-width="1" stroke-dasharray="6,3"/>
+                <!-- CL -->
+                {% set rcl_y = 20 + ((ry_max - limits.cl_r) / ry_range * rh) %}
+                <line x1="{{ pad_l }}" y1="{{ rcl_y }}" x2="{{ svg_w - pad_r }}" y2="{{ rcl_y }}"
+                      stroke="#48bb78" stroke-width="1"/>
+
+                <!-- Data line -->
+                <polyline fill="none" stroke="#a78bfa" stroke-width="1.5"
+                          points="{% for val in r_points %}{% set x = pad_l + (loop.index0 * plot_w / (n_r - 1 if n_r > 1 else 1)) %}{% set y = 20 + ((ry_max - val) / ry_range * rh) %}{{ x }},{{ y }} {% endfor %}"/>
+
+                <!-- Data points -->
+                {% for val in r_points %}
+                {% set x = pad_l + (loop.index0 * plot_w / (n_r - 1 if n_r > 1 else 1)) %}
+                {% set y = 20 + ((ry_max - val) / ry_range * rh) %}
+                <circle cx="{{ x }}" cy="{{ y }}" r="2.5" fill="#a78bfa" stroke="#7c3aed" stroke-width="1">
+                    <title>{{ "%.4f"|format(val) }}</title>
+                </circle>
+                {% endfor %}
+            </svg>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- Rule violations -->
+        {% if violations %}
+        <div class="bg-red-900/20 border border-red-800 rounded-lg p-4">
+            <h4 class="text-sm font-semibold text-red-400 mb-2">Rule Violations Detected</h4>
+            <div class="space-y-2">
+                {% for v in violations %}
+                <div class="flex items-start space-x-3 text-sm">
+                    <span class="px-2 py-0.5 rounded text-xs mt-0.5
+                        {% if v.severity == 'violation' %}bg-red-900/50 text-red-300
+                        {% else %}bg-yellow-900/50 text-yellow-300{% endif %}">
+                        {{ v.severity }}
+                    </span>
+                    <div>
+                        <span class="text-gray-200 font-medium">{{ v.rule_name }}</span>
+                        <span class="text-gray-400"> &mdash; {{ v.rule_description }}</span>
+                        <span class="text-gray-500 text-xs ml-2">
+                            (points: {{ v.points[:10]|join(', ') }}{% if v.points|length > 10 %}...{% endif %})
+                        </span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% else %}
+        <div class="bg-green-900/20 border border-green-800 rounded-lg p-3">
+            <span class="text-sm text-green-400">No rule violations detected. Process is in statistical control.</span>
+        </div>
+        {% endif %}
+
+        {% endif %}
+    {% else %}
+    <div class="bg-gray-800 rounded-lg p-8 text-center">
+        <svg class="w-12 h-12 text-gray-600 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>
+        </svg>
+        <p class="text-gray-500">No chart data available.</p>
+        <p class="text-gray-600 text-sm mt-1">Select a dataset or add data points to generate a chart.</p>
+    </div>
+    {% endif %}
+</div>

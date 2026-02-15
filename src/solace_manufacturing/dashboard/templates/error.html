@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Error - SolaceManufacturing{% endblock %}
+{% block page_title %}Error{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-center min-h-[400px]">
+    <div class="text-center">
+        <div class="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.999L13.732 4.001c-.77-1.333-2.694-1.333-3.464 0L3.34 16.001C2.57 17.335 3.536 19 5.076 19z"/>
+            </svg>
+        </div>
+        <h2 class="text-xl font-semibold text-white mb-2">Something went wrong</h2>
+        <p class="text-gray-400 mb-6">{{ message }}</p>
+        <a href="/"
+           class="inline-block bg-cyan-600 hover:bg-cyan-700 text-white text-sm px-6 py-2 rounded transition-colors">
+            Return to Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}
